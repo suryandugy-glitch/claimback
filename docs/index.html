@@ -96,6 +96,22 @@
   ol.path li:last-child::after { display:none; }
   ol.path b { display:block; }
   .fine { font-size:14px; color:var(--muted); margin-top:28px; }
+
+  .filerow { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+  .docs .filerow .filebtn { display:inline-block; position:relative; font:700 14px var(--sans); border:1.5px solid var(--line); border-radius:8px; padding:7px 12px; cursor:pointer; background:var(--sheet); margin:0; }
+  .filebtn input { position:absolute; width:1px; height:1px; opacity:0; }
+  .filebtn:focus-within { outline:3px solid var(--focus); outline-offset:2px; }
+  .fname { font-size:14px; color:var(--muted); overflow-wrap:anywhere; }
+  .notice { border-left:4px solid var(--maybe); background:var(--sheet); padding:10px 14px; margin:0 0 10px; font-size:15px; }
+  .tally { font-weight:700; margin:0 0 12px; }
+  .printonly { display:none; }
+  @media print {
+    header.top, .hero, #try, .bar, .linkbtn, footer, #notices, .tally, .verdict, #grounds, #steps, h2, .sub, .fine { display:none !important; }
+    #results { display:block !important; border:0; padding:0; }
+    body { background:#fff; color:#000; }
+    #letter { display:none; }
+    .printonly { display:block; white-space:pre-wrap; font:12pt/1.5 Georgia, serif; }
+  }
   footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
   @media (max-width: 640px) { .ground { grid-template-columns:1fr; gap:8px; } }
 </style>
@@ -134,11 +150,12 @@
 
     <section class="work" id="try">
       <h2>Check a claim</h2>
-      <p class="sub">Paste the text of your policy, the rejection letter and the hospital bill, or load the sample. Nothing is saved.</p>
+      <p class="sub">Paste or upload your policy, the rejection letter and the hospital bill, or load the sample. Nothing is saved.</p>
+      <p class="note" id="modeNote" role="status"></p>
       <div class="docs">
-        <div><label for="policy_text">Policy wording</label><textarea id="policy_text" placeholder="Paste the policy text. Mark pages as === PAGE 1 === if you can."></textarea></div>
-        <div><label for="letter_text">Rejection or deduction letter</label><textarea id="letter_text" placeholder="Paste the insurer's letter"></textarea></div>
-        <div><label for="bill_text">Hospital bill or discharge summary</label><textarea id="bill_text" placeholder="Paste the bill"></textarea></div>
+        <div><label for="policy_text">Policy wording</label><div class="filerow"><label class="filebtn">Upload PDF or .txt<input type="file" id="policy_file" accept=".pdf,.txt,application/pdf,text/plain"></label><span class="fname" id="policy_fname"></span></div><textarea id="policy_text" placeholder="Paste the policy text. Mark pages as === PAGE 1 === if you can."></textarea></div>
+        <div><label for="letter_text">Rejection or deduction letter</label><div class="filerow"><label class="filebtn">Upload PDF or .txt<input type="file" id="letter_file" accept=".pdf,.txt,application/pdf,text/plain"></label><span class="fname" id="letter_fname"></span></div><textarea id="letter_text" placeholder="Paste the insurer's letter"></textarea></div>
+        <div><label for="bill_text">Hospital bill or discharge summary</label><div class="filerow"><label class="filebtn">Upload PDF or .txt<input type="file" id="bill_file" accept=".pdf,.txt,application/pdf,text/plain"></label><span class="fname" id="bill_fname"></span></div><textarea id="bill_text" placeholder="Paste the bill"></textarea></div>
       </div>
       <div class="bar">
         <button class="btn quiet" id="sampleBtn">Load the sample case</button>
@@ -152,6 +169,8 @@
     </section>
 
     <section id="results" class="work" aria-live="polite">
+      <div id="notices"></div>
+      <p class="tally" id="tally"></p>
       <div class="verdict" id="verdict"></div>
       <h2 style="margin-top:28px">Where the rejection and the policy disagree</h2>
       <div id="grounds"></div>
@@ -159,7 +178,8 @@
       <h2 style="margin-top:34px">Your appeal letter</h2>
       <p class="sub">Edit the bracketed parts, then send it to the insurer's Grievance Officer.</p>
       <textarea id="letter"></textarea>
-      <div class="bar"><button class="btn quiet" id="copyBtn">Copy letter</button><button class="btn quiet" id="dlBtn">Download letter</button></div>
+      <div class="bar"><button class="btn quiet" id="copyBtn">Copy letter</button><button class="btn quiet" id="dlBtn">Download letter</button><button class="btn quiet" id="printBtn">Print or save as PDF</button></div>
+      <div id="letterPrint" class="printonly" aria-hidden="true"></div>
 
       <h2 style="margin-top:34px">What to do next</h2>
       <ol class="path" id="steps"></ol>
@@ -171,102 +191,6 @@
 </div>
 
 <script src="config.js"></script>
-<script>
-const $ = id => document.getElementById(id);
-const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
-const norm = s => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
-let SAMPLE = null;
-const sampleReady = fetch('sample.json').then(r => r.json()).then(d => SAMPLE = d).catch(() => null);
-
-function pages(text) {
-  const parts = (text || '').split(/^=== PAGE (\d+) ===\s*$/m);
-  if (parts.length > 1) { const out = []; for (let i = 1; i < parts.length; i += 2) out.push({ page: +parts[i], text: parts[i + 1].trim() }); return out; }
-  return [{ page: 1, text: (text || '').trim() }];
-}
-function verify(grounds, pgs) {
-  for (const g of grounds) {
-    const q = norm(g.clause_quote); let found = null;
-    if (q.length >= 20) for (const p of pgs) if (norm(p.text).includes(q)) { found = p.page; break; }
-    g.verified = found !== null;
-    if (found !== null) g.clause_page = found;
-    else { g.strength = 'weak'; g.note = 'This clause was not found word for word in the policy you pasted. Treat the ground as unverified.'; }
-  }
-  return grounds;
-}
-function highlight(text, quote) {
-  const words = quote.trim().split(/\s+/).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const m = new RegExp(words.join('\\s+'), 'i').exec(text), pre = el('pre', 'page');
-  if (!m) { pre.textContent = text; return pre; }
-  pre.append(text.slice(0, m.index), el('mark', null, m[0]), text.slice(m.index + m[0].length));
-  return pre;
-}
-const LABEL = { strong: 'Strong', arguable: 'Arguable', weak: 'Weak' };
-const NOTE = { strong: 'The policy clearly contradicts the insurer', arguable: 'Depends on facts you must show', weak: 'Unlikely to succeed alone' };
-
-function render(d, pgs) {
-  const v = $('verdict'); v.replaceChildren();
-  const dl = el('dl');
-  [['Insurer says', d.rejection_reason], ['Amount', d.claimed_amount], ['Our read', d.overall_assessment]].forEach(([k, x]) => { dl.append(el('dt', null, k), el('dd', null, x || '')); });
-  v.append(dl);
-  const g = $('grounds'); g.replaceChildren();
-  for (const x of d.grounds) {
-    const row = el('div', 'ground');
-    const r = el('div', 'rate ' + x.strength, LABEL[x.strength] || x.strength); r.append(el('small', null, NOTE[x.strength] || ''));
-    const body = el('div');
-    body.append(el('h3', null, x.title), el('p', null, x.finding), el('blockquote', null, x.clause_quote || ''));
-    body.append(x.verified ? el('div', 'proof ok', `✓ Found word for word in your policy, page ${x.clause_page} (${x.clause_ref || 'clause'})`) : el('div', 'proof bad', '✗ ' + (x.note || 'Unverified')));
-    if (x.evidence_from_documents) body.append(el('p', 'evidence', 'Evidence: ' + x.evidence_from_documents));
-    if (x.verified) {
-      const b = el('button', 'linkbtn', `Show page ${x.clause_page}`); let box = null;
-      b.onclick = () => { if (box) { box.remove(); box = null; b.textContent = `Show page ${x.clause_page}`; return; }
-        box = highlight(pgs.find(p => p.page === x.clause_page).text, x.clause_quote); body.append(box); b.textContent = 'Hide page'; };
-      body.append(b);
-    }
-    row.append(r, body); g.append(row);
-  }
-  $('letter').value = d.letter || '';
-  const st = $('steps'); st.replaceChildren();
-  for (const e of d.escalation || []) { const li = el('li'); li.append(el('b', null, e.step), el('span', null, e.detail), el('div', 'note', 'When: ' + e.when)); st.append(li); }
-  $('disclaimer').textContent = 'ClaimBack prepares an appeal. It is not legal advice. Review everything before you send it. ' + (d.mode === 'demo' ? 'This result is the prepared analysis for the sample case; the clause checks ran in your browser just now.' : '');
-  $('results').classList.add('on');
-  $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-async function loadSample() {
-  await sampleReady;
-  if (!SAMPLE) { $('error').textContent = 'The sample files could not be loaded. Refresh the page and try again.'; return false; }
-  $('policy_text').value = SAMPLE.policy; $('letter_text').value = SAMPLE.letter; $('bill_text').value = SAMPLE.bill;
-  return true;
-}
-
-async function run() {
-  $('error').textContent = ''; $('status').textContent = 'Checking…'; $('goBtn').disabled = true; $('heroRun').disabled = true;
-  try {
-    await sampleReady;
-    const policy = $('policy_text').value, letter = $('letter_text').value, bill = $('bill_text').value;
-    if (!policy.trim() || !letter.trim() || !bill.trim()) throw new Error('Add all three documents, or load the sample case.');
-    const pgs = pages(policy);
-    const isSample = SAMPLE && norm(pgs.map(p => p.text).join(' ')) === norm(pages(SAMPLE.policy).map(p => p.text).join(' '));
-    let data;
-    if (window.CLAIMBACK_API) {
-      const fd = new FormData(); fd.append('policy_text', policy); fd.append('letter_text', letter); fd.append('bill_text', bill); fd.append('language', $('language').value);
-      const r = await fetch(window.CLAIMBACK_API.replace(/\/$/, '') + '/api/analyze', { method: 'POST', body: fd });
-      const j = await r.json(); if (!r.ok) throw new Error(j.detail || 'The server could not analyze these documents.');
-      data = j; render({ ...j, grounds: verify(j.grounds, pgs) }, pgs); return;
-    }
-    if (!isSample) throw new Error('This page can only check the sample case. To check your own documents, run ClaimBack locally (see the README) or connect it to a server in docs/config.js.');
-    data = JSON.parse(JSON.stringify(SAMPLE.demo)); data.mode = 'demo';
-    data.grounds = verify(data.grounds, pgs);
-    render(data, pgs);
-  } catch (e) { $('error').textContent = e.message; }
-  finally { $('status').textContent = ''; $('goBtn').disabled = false; $('heroRun').disabled = false; }
-}
-
-$('sampleBtn').onclick = async () => { if (await loadSample()) $('status').textContent = 'Sample loaded. Select "Check my claim".'; };
-$('goBtn').onclick = run;
-$('heroRun').onclick = async () => { if (await loadSample()) run(); };
-$('copyBtn').onclick = () => { navigator.clipboard.writeText($('letter').value); $('copyBtn').textContent = 'Copied'; setTimeout(() => $('copyBtn').textContent = 'Copy letter', 1500); };
-$('dlBtn').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('letter').value], { type: 'text/plain' })); a.download = 'appeal-letter.txt'; a.click(); };
-</script>
+<script src="app.js"></script>
 </body>
 </html>
