@@ -1,0 +1,49 @@
+{
+  "rejection_reason": "Claim of Rs 1,80,000 repudiated in full, citing (1) pre-existing hypertension, (2) room rent above the eligible limit, (3) late intimation of the emergency admission.",
+  "claimed_amount": "Rs 1,80,000",
+  "overall_assessment": "The main ground for rejection (pre-existing disease) appears to ignore the policy's own 36-month waiting period, which ended well before admission. The room rent ground appears factually wrong. The late intimation ground has some textual support, but the policy softens it.",
+  "grounds": [
+    {
+      "title": "Pre-existing disease exclusion has expired",
+      "strength": "strong",
+      "finding": "The insurer treats the 2019 hypertension diagnosis as a reason to exclude the claim. The policy excludes pre-existing diseases only until 36 months of continuous coverage are complete. Cover began on 01 March 2021 and was renewed without a break, so the waiting period ended on 01 March 2024. Admission was on 10 June 2025, about 51 months after inception.",
+      "clause_ref": "Clause 4.1",
+      "clause_quote": "Expenses related to the treatment of a pre-existing disease and its direct complications are excluded only until 36 months of continuous coverage have been completed since the inception of the first policy.",
+      "evidence_from_documents": "Rejection letter: known hypertensive since February 2019. Bill: admission 10 June 2025. Policy page 1: first inception 01 March 2021, renewals without a break."
+    },
+    {
+      "title": "Room rent was within the limit",
+      "strength": "strong",
+      "finding": "The insurer says room rent exceeded the eligible limit. The policy limit is Rs 5,000 per day and the hospital charged Rs 4,500 per day, so no proportionate deduction applies.",
+      "clause_ref": "Clause 5.1",
+      "clause_quote": "Room rent is covered up to 1% of the Sum Insured per day, which is Rs 5,000 per day for this policy.",
+      "evidence_from_documents": "Bill: single room, 5 nights at Rs 4,500 per day."
+    },
+    {
+      "title": "Late intimation should not defeat the claim",
+      "strength": "arguable",
+      "finding": "Intimation reached the insurer on 13 June 2025, about 72 hours after the emergency admission on 10 June, which is later than the 48 hours in clause 7.1. However, clause 7.2 says delay alone is not a ground for rejection if earlier intimation was not reasonably possible. This depends on the patient being able to show why earlier intimation was not possible, so it is weaker than the other two grounds.",
+      "clause_ref": "Clause 7.2",
+      "clause_quote": "Delay in intimation shall not by itself be a ground for rejecting a claim if the Insured shows that earlier intimation was not reasonably possible.",
+      "evidence_from_documents": "Bill: emergency admission on 10 June 2025, intimation on 13 June 2025."
+    }
+  ],
+  "letter": "To,\nThe Grievance Officer\nSample Health Insurance Co.\n\nDate: [DATE]\n\nSubject: Grievance against repudiation of claim Ref SHI/CLM/2025/088231 - Policy No. SHI-2021-FHS-004417\n\nDear Sir/Madam,\n\nI, Ramesh Kumar Das, am writing under Section 9.1 of my policy to contest your letter dated 02 September 2025 repudiating my claim of Rs 1,80,000 for hospitalisation from 10 June 2025 to 15 June 2025. I request you to reconsider and settle the claim for the following reasons.\n\n1. Pre-existing disease. Your letter relies on a hypertension diagnosis in February 2019. Clause 4.1 of the policy excludes pre-existing diseases \"only until 36 months of continuous coverage have been completed since the inception of the first policy.\" My first policy began on 01 March 2021 and has been renewed every year without a break, so the 36 months ended on 01 March 2024. My admission on 10 June 2025 was about 51 months after inception. Clause 4.2 states that after this period pre-existing diseases are covered on the same terms as any other illness.\n\n2. Room rent. Clause 5.1 allows room rent of Rs 5,000 per day. I was charged Rs 4,500 per day, which is within the limit. Under clause 5.2 a proportionate deduction applies only when the room rent exceeds the limit, so no deduction is justified.\n\n3. Intimation. I was admitted as an emergency with acute chest pain, and intimation was given on 13 June 2025. Clause 7.2 provides that delay in intimation is not by itself a ground for rejection if earlier intimation was not reasonably possible. [Add your own explanation of why earlier intimation was not possible, for example ICU admission.]\n\nI therefore request you to withdraw the repudiation and settle the claim in full, and to reply in writing within 15 days as provided in clause 9.1. If the grievance is not resolved, I will approach the Insurance Ombudsman.\n\nYours faithfully,\nRamesh Kumar Das\n[Contact details]\nEnclosures: policy copy, repudiation letter, hospital bill and discharge summary",
+  "escalation": [
+    {
+      "step": "Send the grievance letter to the insurer's Grievance Officer",
+      "detail": "Policy clause 9.1 says the Grievance Officer replies in writing within 15 days. Send by a method that gives proof of delivery (email plus registered post) and note the date.",
+      "when": "Now"
+    },
+    {
+      "step": "If there is no reply or the reply is unsatisfactory, approach the Insurance Ombudsman",
+      "detail": "Policy clause 9.2 allows this. Check the current Ombudsman complaint rules, required forms and time limits on the official Ombudsman website before filing, and keep every reply from the insurer.",
+      "when": "After the Grievance Officer replies or the 15 days pass"
+    },
+    {
+      "step": "Keep a complete document set",
+      "detail": "Policy wording, repudiation letter, final bill, discharge summary, your grievance letter with proof of dispatch, and any reply received.",
+      "when": "Throughout"
+    }
+  ]
+}

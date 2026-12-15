@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimBack</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#5b6672; --line:#e2e6ea; --brand:#0f6e56;
+          --strong:#0f6e56; --arguable:#b7791f; --weak:#b42318; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14171a; --card:#1d2227; --ink:#eceff2; --muted:#9aa5b1; --line:#2c333a; --brand:#3fb68f; --strong:#3fb68f; --arguable:#e0a84a; --weak:#f07167; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:20px 16px 60px; }
+  h1 { margin:8px 0 2px; font-size:28px; } h1 span { color:var(--brand); }
+  .tag { color:var(--muted); margin:0 0 14px; }
+  .notice { font-size:13px; color:var(--muted); border-left:3px solid var(--brand); padding:4px 10px; margin-bottom:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .card h3 { margin:0 0 8px; font-size:15px; }
+  textarea { width:100%; min-height:120px; background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:8px; font:13px/1.4 ui-monospace,Menlo,Consolas,monospace; }
+  input[type=file] { width:100%; margin-bottom:8px; font-size:13px; }
+  .bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:14px 0; }
+  button, select { font:inherit; padding:9px 14px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+  button.primary { background:var(--brand); border-color:var(--brand); color:#fff; font-weight:600; }
+  button:disabled { opacity:.6; cursor:wait; }
+  #status { color:var(--muted); font-size:14px; }
+  #error { color:var(--weak); }
+  .badge { display:inline-block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:2px 8px; border-radius:99px; border:1px solid currentColor; }
+  .strong { color:var(--strong); } .arguable { color:var(--arguable); } .weak { color:var(--weak); }
+  .ground { margin-top:12px; }
+  .ground h3 { margin:6px 0; }
+  blockquote { margin:8px 0; padding:8px 12px; border-left:3px solid var(--line); background:rgba(127,127,127,.08); border-radius:4px; font-size:14px; }
+  .meta { font-size:13px; color:var(--muted); }
+  .ok { color:var(--strong); font-weight:600; } .bad { color:var(--weak); font-weight:600; }
+  mark { background:rgba(224,168,74,.45); color:inherit; padding:0 2px; }
+  pre.page { white-space:pre-wrap; background:rgba(127,127,127,.08); padding:10px; border-radius:6px; font-size:13px; margin:8px 0 0; }
+  ol.steps { padding-left:20px; } ol.steps li { margin-bottom:10px; }
+  #letter { min-height:340px; font-family:inherit; font-size:14px; }
+  .hidden { display:none; }
+  h2 { margin:26px 0 6px; font-size:20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Claim<span>Back</span></h1>
+  <p class="tag">Upload your policy, the rejection letter and the bill. Get clause-cited grounds and a ready-to-send appeal.</p>
+  <div class="notice">Helps you prepare an appeal. Not legal advice. Review everything before you send it. Do not upload documents you are not comfortable sending to an AI service.</div>
+
+  <div class="grid">
+    <div class="card"><h3>1. Policy wording</h3><input type="file" id="policy_file" accept=".pdf,.txt"><textarea id="policy_text" placeholder="…or paste the policy text"></textarea></div>
+    <div class="card"><h3>2. Rejection / deduction letter</h3><input type="file" id="letter_file" accept=".pdf,.txt"><textarea id="letter_text" placeholder="…or paste the letter"></textarea></div>
+    <div class="card"><h3>3. Hospital bill / discharge summary</h3><input type="file" id="bill_file" accept=".pdf,.txt"><textarea id="bill_text" placeholder="…or paste the bill"></textarea></div>
+  </div>
+
+  <div class="bar">
+    <button id="sampleBtn">Load sample case</button>
+    <label>Letter language <select id="language"><option>English</option><option>Hindi</option><option>Bengali</option></select></label>
+    <button class="primary" id="goBtn">Analyze my claim</button>
+    <span id="status"></span>
+  </div>
+  <div id="error"></div>
+
+  <div id="results" class="hidden">
+    <div class="card" id="summary"></div>
+    <h2>Grounds for appeal</h2>
+    <div id="grounds"></div>
+    <h2>Appeal letter (edit before sending)</h2>
+    <div class="card">
+      <textarea id="letter"></textarea>
+      <div class="bar"><button id="copyBtn">Copy</button><button id="dlBtn">Download .txt</button></div>
+    </div>
+    <h2>Escalation path</h2>
+    <div class="card"><ol class="steps" id="steps"></ol></div>
+    <p class="meta" id="disclaimer"></p>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+$('sampleBtn').onclick = async () => {
+  const d = await (await fetch('/api/sample')).json();
+  $('policy_text').value = d.policy; $('letter_text').value = d.letter; $('bill_text').value = d.bill;
+  $('status').textContent = 'Sample case loaded. Click Analyze.';
+};
+
+$('goBtn').onclick = async () => {
+  $('error').textContent = ''; $('status').textContent = 'Analyzing… this can take up to a minute.';
+  $('goBtn').disabled = true;
+  const fd = new FormData();
+  for (const k of ['policy', 'letter', 'bill']) {
+    const f = $(k + '_file').files[0]; if (f) fd.append(k + '_file', f);
+    fd.append(k + '_text', $(k + '_text').value);
+  }
+  fd.append('language', $('language').value);
+  try {
+    const r = await fetch('/api/analyze', { method: 'POST', body: fd });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.detail || 'Something went wrong');
+    render(data); $('status').textContent = '';
+  } catch (e) { $('error').textContent = e.message; $('status').textContent = ''; }
+  $('goBtn').disabled = false;
+};
+
+function highlight(pageText, quote) {
+  const words = quote.trim().split(/\s+/).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const m = new RegExp(words.join('\\s+'), 'i').exec(pageText);
+  const pre = el('pre', 'page');
+  if (!m) { pre.textContent = pageText; return pre; }
+  pre.append(pageText.slice(0, m.index));
+  const mk = el('mark', null, m[0]); pre.append(mk);
+  pre.append(pageText.slice(m.index + m[0].length));
+  return pre;
+}
+
+function render(d) {
+  $('results').classList.remove('hidden');
+  const s = $('summary'); s.replaceChildren();
+  s.append(el('div', 'meta', d.mode === 'demo' ? 'Demo mode: showing the prepared analysis for the sample case (citations are still verified live).' : 'Live analysis'));
+  const p1 = el('p'); p1.append(el('b', null, 'Insurer says: '), document.createTextNode(d.rejection_reason || '')); s.append(p1);
+  const p2 = el('p'); p2.append(el('b', null, 'Claimed: '), document.createTextNode(d.claimed_amount || '')); s.append(p2);
+  const p3 = el('p'); p3.append(el('b', null, 'Assessment: '), document.createTextNode(d.overall_assessment || '')); s.append(p3);
+
+  const g = $('grounds'); g.replaceChildren();
+  for (const x of d.grounds) {
+    const c = el('div', 'card ground');
+    const head = el('div'); head.append(el('span', 'badge ' + x.strength, x.strength));
+    head.append(document.createTextNode(' ')); head.append(el('span', 'meta', x.clause_ref || ''));
+    c.append(head, el('h3', null, x.title), el('p', null, x.finding));
+    const q = el('blockquote', null, '“' + (x.clause_quote || '') + '”'); c.append(q);
+    const v = el('div', 'meta');
+    if (x.verified) v.append(el('span', 'ok', '✓ Found word-for-word in your policy, page ' + x.clause_page + '  '));
+    else v.append(el('span', 'bad', '✗ ' + (x.note || 'Unverified')));
+    c.append(v);
+    if (x.evidence_from_documents) c.append(el('p', 'meta', 'Evidence: ' + x.evidence_from_documents));
+    if (x.verified) {
+      const btn = el('button', null, 'View page ' + x.clause_page + ' in context'); let box = null;
+      btn.onclick = () => {
+        if (box) { box.remove(); box = null; btn.textContent = 'View page ' + x.clause_page + ' in context'; return; }
+        const page = d.policy_pages.find(pg => pg.page === x.clause_page);
+        box = highlight(page.text, x.clause_quote); c.append(box); btn.textContent = 'Hide page';
+      };
+      c.append(btn);
+    }
+    g.append(c);
+  }
+
+  $('letter').value = d.letter || '';
+  const st = $('steps'); st.replaceChildren();
+  for (const e of d.escalation || []) {
+    const li = el('li'); li.append(el('b', null, e.step), el('div', null, e.detail), el('div', 'meta', 'When: ' + e.when)); st.append(li);
+  }
+  $('disclaimer').textContent = d.disclaimer || '';
+  $('results').scrollIntoView({ behavior: 'smooth' });
+}
+
+$('copyBtn').onclick = () => { navigator.clipboard.writeText($('letter').value); $('copyBtn').textContent = 'Copied'; setTimeout(() => $('copyBtn').textContent = 'Copy', 1500); };
+$('dlBtn').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([$('letter').value], { type: 'text/plain' }));
+  a.download = 'appeal-letter.txt'; a.click();
+};
+</script>
+</body>
+</html>

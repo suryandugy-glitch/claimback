@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimBack: check a claim rejection against your own policy</title>
+<meta name="description" content="Upload your health-insurance policy, the rejection letter and the bill. ClaimBack shows where they disagree, cites the exact clause, and drafts your appeal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:#F4F7F8; --sheet:#FFFFFF; --ink:#0F1B2D; --muted:#4F6075; --line:#D5DDE3;
+    --stamp:#B3261E; --ok:#0A7A5C; --maybe:#8A5A00; --marker:#FFE066; --focus:#1456C8;
+    --serif:"Newsreader", Georgia, "Times New Roman", serif;
+    --sans:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper:#0E151D; --sheet:#17212C; --ink:#E9EEF3; --muted:#9FB0C2; --line:#2A3846;
+            --stamp:#FF7A70; --ok:#4CC9A0; --maybe:#E8B04A; --marker:#7A6A12; --focus:#7FB0FF; }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 var(--sans); }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; border-radius:3px; }
+  a { color:inherit; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  header.top { display:flex; justify-content:space-between; align-items:center; padding:18px 0; }
+  .brand { font:600 24px var(--serif); letter-spacing:-.01em; text-decoration:none; }
+  header.top a.gh { font-size:15px; color:var(--muted); }
+
+  /* hero */
+  .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:44px; align-items:center; padding:28px 0 56px; }
+  .hero h1 { font:600 clamp(32px,4.6vw,52px)/1.08 var(--serif); letter-spacing:-.02em; margin:0 0 16px; max-width:15em; }
+  .hero p.lead { font-size:19px; color:var(--muted); max-width:30em; margin:0 0 26px; }
+  .btn { font:700 17px var(--sans); background:var(--ink); color:var(--paper); border:0; border-radius:8px; padding:13px 20px; cursor:pointer; }
+  .btn.quiet { background:transparent; color:var(--ink); border:1.5px solid var(--line); }
+  .btn:disabled { opacity:.6; cursor:wait; }
+  .cta-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .note { font-size:14px; color:var(--muted); }
+
+  .exhibit { position:relative; min-height:470px; }
+  .sheet { background:var(--sheet); border:1px solid var(--line); border-radius:4px; font:16px/1.55 var(--serif); padding:20px 22px; box-shadow:0 1px 0 var(--line); }
+  .sheet .head { font:700 12px var(--sans); color:var(--muted); margin-bottom:10px; letter-spacing:.02em; }
+  .sheet.letter { position:absolute; top:0; left:0; width:62%; transform:rotate(-1.6deg); }
+  .sheet.policy { position:absolute; top:190px; right:0; width:72%; transform:rotate(1.2deg); }
+  .sheet p { margin:0 0 10px; }
+  .stamp { position:absolute; right:-6px; bottom:-14px; transform:rotate(-8deg); border:3px solid var(--stamp); color:var(--stamp); font:700 20px var(--sans); padding:2px 12px; border-radius:4px; background:var(--sheet); }
+  .clause mark { background:linear-gradient(var(--marker),var(--marker)) no-repeat left center / 0% 100%; color:inherit; padding:1px 2px; animation:sweep 1.4s .5s ease-out forwards; }
+  @keyframes sweep { to { background-size:100% 100%; } }
+  .check { display:inline-block; margin-top:6px; font:700 13px var(--sans); color:var(--ok); }
+  @media (prefers-reduced-motion: reduce) { .clause mark { animation:none; background-size:100% 100%; } html { scroll-behavior:auto; } }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns:1fr; }
+    .exhibit { min-height:0; display:grid; gap:14px; }
+    .sheet.letter, .sheet.policy { position:static; width:auto; transform:none; }
+  }
+
+  /* workbench */
+  section.work { border-top:1px solid var(--line); padding:44px 0; }
+  h2 { font:600 30px/1.2 var(--serif); letter-spacing:-.01em; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 20px; max-width:40em; }
+  .docs { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .docs label { font-weight:700; font-size:15px; display:block; margin-bottom:6px; }
+  textarea { width:100%; min-height:150px; background:var(--sheet); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:10px 12px; font:14px/1.5 var(--serif); resize:vertical; }
+  .bar { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:18px 0 0; }
+  select { font:inherit; padding:11px 12px; border-radius:8px; border:1.5px solid var(--line); background:var(--sheet); color:var(--ink); }
+  #status { color:var(--muted); font-size:15px; }
+  #error { color:var(--stamp); font-weight:700; margin-top:10px; }
+
+  /* results */
+  #results { display:none; }
+  #results.on { display:block; }
+  .verdict { background:var(--sheet); border:1px solid var(--line); border-radius:6px; padding:18px 20px; margin-bottom:8px; }
+  .verdict dl { margin:0; display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; }
+  .verdict dt { font-weight:700; } .verdict dd { margin:0; }
+  .ground { display:grid; grid-template-columns:120px 1fr; gap:20px; padding:22px 0; border-top:1px solid var(--line); }
+  .ground:first-of-type { border-top:0; }
+  .rate { font:700 16px var(--sans); }
+  .rate small { display:block; font:400 13px var(--sans); color:var(--muted); margin-top:2px; }
+  .rate.strong { color:var(--ok); } .rate.arguable { color:var(--maybe); } .rate.weak { color:var(--stamp); }
+  .ground h3 { font:600 21px/1.3 var(--serif); margin:0 0 6px; }
+  .ground p { margin:0 0 10px; }
+  blockquote { margin:10px 0; padding:2px 0 2px 14px; border-left:4px solid var(--marker); font:17px/1.55 var(--serif); }
+  .proof { font-size:14px; font-weight:700; }
+  .proof.ok { color:var(--ok); } .proof.bad { color:var(--stamp); }
+  .evidence { font-size:14px; color:var(--muted); }
+  pre.page { white-space:pre-wrap; background:var(--sheet); border:1px solid var(--line); border-radius:4px; padding:12px 14px; font:15px/1.55 var(--serif); margin:10px 0 0; }
+  pre.page mark { background:var(--marker); color:inherit; }
+  .linkbtn { background:none; border:0; padding:0; font:700 14px var(--sans); color:var(--focus); cursor:pointer; text-decoration:underline; }
+  #letter { min-height:360px; font:16px/1.6 var(--serif); }
+  ol.path { list-style:none; counter-reset:s; padding:0; margin:0; }
+  ol.path li { counter-increment:s; position:relative; padding:0 0 22px 46px; }
+  ol.path li::before { content:counter(s); position:absolute; left:0; top:0; width:30px; height:30px; border-radius:50%; background:var(--ink); color:var(--paper); font:700 15px/30px var(--sans); text-align:center; }
+  ol.path li::after { content:""; position:absolute; left:14px; top:34px; bottom:4px; width:2px; background:var(--line); }
+  ol.path li:last-child::after { display:none; }
+  ol.path b { display:block; }
+  .fine { font-size:14px; color:var(--muted); margin-top:28px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  @media (max-width: 640px) { .ground { grid-template-columns:1fr; gap:8px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">ClaimBack</a>
+    <a class="gh" href="https://github.com/chakrabortydisha841-tech/claimback">Source on GitHub</a>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Your insurer's rejection letter should match your policy.</h1>
+        <p class="lead">ClaimBack reads both, shows where they disagree, and drafts your appeal. Every clause it cites is checked word for word against your policy.</p>
+        <div class="cta-row">
+          <button class="btn" id="heroRun">Run the sample case</button>
+          <a class="btn quiet" href="#try" style="text-decoration:none">Use your own documents</a>
+        </div>
+        <p class="note" style="margin-top:14px">The sample uses a fictional insurer and patient.</p>
+      </div>
+      <div class="exhibit" aria-label="Example: a rejection letter next to the policy clause that contradicts it">
+        <div class="sheet letter">
+          <div class="head">Rejection letter, 02 Sept 2025</div>
+          <p>Your claim of Rs 1,80,000 is repudiated. You have been a known hypertensive since February 2019, so the condition is pre-existing and excluded.</p>
+          <div class="stamp">Repudiated</div>
+        </div>
+        <div class="sheet policy">
+          <div class="head">Your policy, page 3</div>
+          <p class="clause">4.1 Expenses related to the treatment of a pre-existing disease and its direct complications are <mark>excluded only until 36 months of continuous coverage have been completed</mark> since the inception of the first policy.</p>
+          <span class="check">✓ Found in your policy. Cover began 01 March 2021, admission was 10 June 2025.</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="work" id="try">
+      <h2>Check a claim</h2>
+      <p class="sub">Paste the text of your policy, the rejection letter and the hospital bill, or load the sample. Nothing is saved.</p>
+      <div class="docs">
+        <div><label for="policy_text">Policy wording</label><textarea id="policy_text" placeholder="Paste the policy text. Mark pages as === PAGE 1 === if you can."></textarea></div>
+        <div><label for="letter_text">Rejection or deduction letter</label><textarea id="letter_text" placeholder="Paste the insurer's letter"></textarea></div>
+        <div><label for="bill_text">Hospital bill or discharge summary</label><textarea id="bill_text" placeholder="Paste the bill"></textarea></div>
+      </div>
+      <div class="bar">
+        <button class="btn quiet" id="sampleBtn">Load the sample case</button>
+        <label>Letter language
+          <select id="language"><option>English</option><option>Hindi</option><option>Bengali</option></select>
+        </label>
+        <button class="btn" id="goBtn">Check my claim</button>
+        <span id="status" role="status"></span>
+      </div>
+      <div id="error" role="alert"></div>
+    </section>
+
+    <section id="results" class="work" aria-live="polite">
+      <div class="verdict" id="verdict"></div>
+      <h2 style="margin-top:28px">Where the rejection and the policy disagree</h2>
+      <div id="grounds"></div>
+
+      <h2 style="margin-top:34px">Your appeal letter</h2>
+      <p class="sub">Edit the bracketed parts, then send it to the insurer's Grievance Officer.</p>
+      <textarea id="letter"></textarea>
+      <div class="bar"><button class="btn quiet" id="copyBtn">Copy letter</button><button class="btn quiet" id="dlBtn">Download letter</button></div>
+
+      <h2 style="margin-top:34px">What to do next</h2>
+      <ol class="path" id="steps"></ol>
+      <p class="fine" id="disclaimer"></p>
+    </section>
+  </main>
+
+  <footer>ClaimBack prepares an appeal. It is not legal advice, and it does not file anything for you. Built for a buildathon.</footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const norm = s => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+let SAMPLE = null;
+const sampleReady = fetch('sample.json').then(r => r.json()).then(d => SAMPLE = d).catch(() => null);
+
+function pages(text) {
+  const parts = (text || '').split(/^=== PAGE (\d+) ===\s*$/m);
+  if (parts.length > 1) { const out = []; for (let i = 1; i < parts.length; i += 2) out.push({ page: +parts[i], text: parts[i + 1].trim() }); return out; }
+  return [{ page: 1, text: (text || '').trim() }];
+}
+function verify(grounds, pgs) {
+  for (const g of grounds) {
+    const q = norm(g.clause_quote); let found = null;
+    if (q.length >= 20) for (const p of pgs) if (norm(p.text).includes(q)) { found = p.page; break; }
+    g.verified = found !== null;
+    if (found !== null) g.clause_page = found;
+    else { g.strength = 'weak'; g.note = 'This clause was not found word for word in the policy you pasted. Treat the ground as unverified.'; }
+  }
+  return grounds;
+}
+function highlight(text, quote) {
+  const words = quote.trim().split(/\s+/).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const m = new RegExp(words.join('\\s+'), 'i').exec(text), pre = el('pre', 'page');
+  if (!m) { pre.textContent = text; return pre; }
+  pre.append(text.slice(0, m.index), el('mark', null, m[0]), text.slice(m.index + m[0].length));
+  return pre;
+}
+const LABEL = { strong: 'Strong', arguable: 'Arguable', weak: 'Weak' };
+const NOTE = { strong: 'The policy clearly contradicts the insurer', arguable: 'Depends on facts you must show', weak: 'Unlikely to succeed alone' };
+
+function render(d, pgs) {
+  const v = $('verdict'); v.replaceChildren();
+  const dl = el('dl');
+  [['Insurer says', d.rejection_reason], ['Amount', d.claimed_amount], ['Our read', d.overall_assessment]].forEach(([k, x]) => { dl.append(el('dt', null, k), el('dd', null, x || '')); });
+  v.append(dl);
+  const g = $('grounds'); g.replaceChildren();
+  for (const x of d.grounds) {
+    const row = el('div', 'ground');
+    const r = el('div', 'rate ' + x.strength, LABEL[x.strength] || x.strength); r.append(el('small', null, NOTE[x.strength] || ''));
+    const body = el('div');
+    body.append(el('h3', null, x.title), el('p', null, x.finding), el('blockquote', null, x.clause_quote || ''));
+    body.append(x.verified ? el('div', 'proof ok', `✓ Found word for word in your policy, page ${x.clause_page} (${x.clause_ref || 'clause'})`) : el('div', 'proof bad', '✗ ' + (x.note || 'Unverified')));
+    if (x.evidence_from_documents) body.append(el('p', 'evidence', 'Evidence: ' + x.evidence_from_documents));
+    if (x.verified) {
+      const b = el('button', 'linkbtn', `Show page ${x.clause_page}`); let box = null;
+      b.onclick = () => { if (box) { box.remove(); box = null; b.textContent = `Show page ${x.clause_page}`; return; }
+        box = highlight(pgs.find(p => p.page === x.clause_page).text, x.clause_quote); body.append(box); b.textContent = 'Hide page'; };
+      body.append(b);
+    }
+    row.append(r, body); g.append(row);
+  }
+  $('letter').value = d.letter || '';
+  const st = $('steps'); st.replaceChildren();
+  for (const e of d.escalation || []) { const li = el('li'); li.append(el('b', null, e.step), el('span', null, e.detail), el('div', 'note', 'When: ' + e.when)); st.append(li); }
+  $('disclaimer').textContent = 'ClaimBack prepares an appeal. It is not legal advice. Review everything before you send it. ' + (d.mode === 'demo' ? 'This result is the prepared analysis for the sample case; the clause checks ran in your browser just now.' : '');
+  $('results').classList.add('on');
+  $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function loadSample() {
+  await sampleReady;
+  if (!SAMPLE) { $('error').textContent = 'The sample files could not be loaded. Refresh the page and try again.'; return false; }
+  $('policy_text').value = SAMPLE.policy; $('letter_text').value = SAMPLE.letter; $('bill_text').value = SAMPLE.bill;
+  return true;
+}
+
+async function run() {
+  $('error').textContent = ''; $('status').textContent = 'Checking…'; $('goBtn').disabled = true; $('heroRun').disabled = true;
+  try {
+    await sampleReady;
+    const policy = $('policy_text').value, letter = $('letter_text').value, bill = $('bill_text').value;
+    if (!policy.trim() || !letter.trim() || !bill.trim()) throw new Error('Add all three documents, or load the sample case.');
+    const pgs = pages(policy);
+    const isSample = SAMPLE && norm(pgs.map(p => p.text).join(' ')) === norm(pages(SAMPLE.policy).map(p => p.text).join(' '));
+    let data;
+    if (window.CLAIMBACK_API) {
+      const fd = new FormData(); fd.append('policy_text', policy); fd.append('letter_text', letter); fd.append('bill_text', bill); fd.append('language', $('language').value);
+      const r = await fetch(window.CLAIMBACK_API.replace(/\/$/, '') + '/api/analyze', { method: 'POST', body: fd });
+      const j = await r.json(); if (!r.ok) throw new Error(j.detail || 'The server could not analyze these documents.');
+      data = j; render({ ...j, grounds: verify(j.grounds, pgs) }, pgs); return;
+    }
+    if (!isSample) throw new Error('This page can only check the sample case. To check your own documents, run ClaimBack locally (see the README) or connect it to a server in docs/config.js.');
+    data = JSON.parse(JSON.stringify(SAMPLE.demo)); data.mode = 'demo';
+    data.grounds = verify(data.grounds, pgs);
+    render(data, pgs);
+  } catch (e) { $('error').textContent = e.message; }
+  finally { $('status').textContent = ''; $('goBtn').disabled = false; $('heroRun').disabled = false; }
+}
+
+$('sampleBtn').onclick = async () => { if (await loadSample()) $('status').textContent = 'Sample loaded. Select "Check my claim".'; };
+$('goBtn').onclick = run;
+$('heroRun').onclick = async () => { if (await loadSample()) run(); };
+$('copyBtn').onclick = () => { navigator.clipboard.writeText($('letter').value); $('copyBtn').textContent = 'Copied'; setTimeout(() => $('copyBtn').textContent = 'Copy letter', 1500); };
+$('dlBtn').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('letter').value], { type: 'text/plain' })); a.download = 'appeal-letter.txt'; a.click(); };
+</script>
+</body>
+</html>

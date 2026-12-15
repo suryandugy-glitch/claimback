@@ -1,0 +1,18 @@
+SUNRISE HEART HOSPITAL (fictional, demonstration only)
+FINAL BILL AND DISCHARGE SUMMARY
+
+Patient: Ramesh Kumar Das
+Admission: 10 June 2025 (emergency, via casualty)
+Discharge: 15 June 2025
+Diagnosis: Acute coronary syndrome; angioplasty with stent
+History: Known hypertensive since February 2019, on regular medication
+Insurer intimation made by hospital: 13 June 2025
+
+ITEMISED BILL
+Room rent, single room, 5 nights at Rs 4,500 per day: Rs 22,500
+Cardiologist and procedure charges: Rs 85,000
+Coronary stent: Rs 40,000
+Investigations and imaging: Rs 12,000
+Pharmacy and consumables: Rs 14,500
+Nursing charges: Rs 6,000
+TOTAL: Rs 1,80,000
