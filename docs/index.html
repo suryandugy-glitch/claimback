@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ClaimBack: check a claim rejection against your own policy</title>
-<meta name="description" content="Upload your health-insurance policy, the rejection letter and the bill. ClaimBack shows where they disagree, cites the exact clause, and drafts your appeal.">
+<meta name="description" content="Upload your health-insurance policy, the rejection letter and the bill. ClaimBack computes where they disagree, cites the exact clause, and drafts your appeal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper:#F4F7F8; --sheet:#FFFFFF; --ink:#0F1B2D; --muted:#4F6075; --line:#D5DDE3;
-    --stamp:#B3261E; --ok:#0A7A5C; --maybe:#8A5A00; --marker:#FFE066; --focus:#1456C8;
+    --stamp:#B3261E; --ok:#0A7A5C; --maybe:#8A5A00; --marker:#FFE066; --focus:#1456C8; --soft:#EAF0F3;
     --serif:"Newsreader", Georgia, "Times New Roman", serif;
     --sans:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --paper:#0E151D; --sheet:#17212C; --ink:#E9EEF3; --muted:#9FB0C2; --line:#2A3846;
+    :root { --paper:#0E151D; --sheet:#17212C; --ink:#E9EEF3; --muted:#9FB0C2; --line:#2A3846; --soft:#1D2A37;
             --stamp:#FF7A70; --ok:#4CC9A0; --maybe:#E8B04A; --marker:#7A6A12; --focus:#7FB0FF; }
   }
   * { box-sizing:border-box; }
@@ -35,6 +35,7 @@
   .hero p.lead { font-size:19px; color:var(--muted); max-width:30em; margin:0 0 26px; }
   .btn { font:700 17px var(--sans); background:var(--ink); color:var(--paper); border:0; border-radius:8px; padding:13px 20px; cursor:pointer; }
   .btn.quiet { background:transparent; color:var(--ink); border:1.5px solid var(--line); }
+  .btn.small { font-size:15px; padding:8px 14px; }
   .btn:disabled { opacity:.6; cursor:wait; }
   .cta-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
   .note { font-size:14px; color:var(--muted); }
@@ -58,24 +59,58 @@
 
   /* workbench */
   section.work { border-top:1px solid var(--line); padding:44px 0; }
-  h2 { font:600 30px/1.2 var(--serif); letter-spacing:-.01em; margin:0 0 6px; }
-  .sub { color:var(--muted); margin:0 0 20px; max-width:40em; }
+  h2 { font:600 28px/1.2 var(--serif); letter-spacing:-.01em; margin:34px 0 6px; }
+  section.work > h2:first-child { margin-top:0; }
+  .sub { color:var(--muted); margin:0 0 16px; max-width:42em; }
   .docs { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
-  .docs label { font-weight:700; font-size:15px; display:block; margin-bottom:6px; }
+  .docs > div > label { font-weight:700; font-size:15px; display:block; margin-bottom:6px; }
+  .filerow { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+  .docs .filerow .filebtn { display:inline-block; position:relative; font:700 14px var(--sans); border:1.5px solid var(--line); border-radius:8px; padding:7px 12px; cursor:pointer; background:var(--sheet); margin:0; }
+  .filebtn input { position:absolute; width:1px; height:1px; opacity:0; }
+  .filebtn:focus-within { outline:3px solid var(--focus); outline-offset:2px; }
+  .fname { font-size:14px; color:var(--muted); overflow-wrap:anywhere; }
   textarea { width:100%; min-height:150px; background:var(--sheet); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:10px 12px; font:14px/1.5 var(--serif); resize:vertical; }
   .bar { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:18px 0 0; }
-  select { font:inherit; padding:11px 12px; border-radius:8px; border:1.5px solid var(--line); background:var(--sheet); color:var(--ink); }
+  select, input[type=date], input[type=number] { font:inherit; padding:9px 11px; border-radius:8px; border:1.5px solid var(--line); background:var(--sheet); color:var(--ink); }
   #status { color:var(--muted); font-size:15px; }
   #error { color:var(--stamp); font-weight:700; margin-top:10px; }
 
   /* results */
   #results { display:none; }
   #results.on { display:block; }
-  .verdict { background:var(--sheet); border:1px solid var(--line); border-radius:6px; padding:18px 20px; margin-bottom:8px; }
+  .notice { border-left:4px solid var(--maybe); background:var(--sheet); padding:10px 14px; margin:0 0 10px; font-size:15px; }
+  .tally { font-weight:700; margin:0 0 12px; }
+  .badge { display:inline-block; font:700 13px var(--sans); border:1.5px solid currentColor; border-radius:99px; padding:1px 10px; white-space:nowrap; }
+  .badge.strong, .badge.won { color:var(--ok); } .badge.arguable { color:var(--maybe); }
+  .badge.weak, .badge.lost { color:var(--stamp); } .badge.neutral { color:var(--muted); }
+  .score { display:grid; gap:0; background:var(--sheet); border:1px solid var(--line); border-radius:6px; }
+  .score .row { display:grid; grid-template-columns:200px 190px 1fr; gap:6px 16px; padding:12px 16px; border-top:1px solid var(--line); align-items:start; }
+  .score .row:first-child { border-top:0; }
+  .score .row b { font-weight:700; }
+  .score .detail { color:var(--muted); font-size:15px; }
+  .verdict { background:var(--sheet); border:1px solid var(--line); border-radius:6px; padding:18px 20px; margin-top:16px; }
   .verdict dl { margin:0; display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; }
   .verdict dt { font-weight:700; } .verdict dd { margin:0; }
+
+  ol.timeline { list-style:none; margin:0; padding:0 0 8px; display:flex; align-items:stretch; overflow-x:auto; }
+  .timeline li.ev { flex:0 0 auto; width:176px; padding:10px 12px; border:1px solid var(--line); background:var(--sheet); border-radius:6px; }
+  .timeline li.ev.good { border-color:var(--ok); border-width:2px; }
+  .timeline li.ev.warn { border-color:var(--stamp); border-width:2px; }
+  .timeline li.ev.info { border-style:dashed; }
+  .timeline .d { display:block; font:700 14px var(--sans); }
+  .timeline .l { display:block; font-size:14px; color:var(--muted); line-height:1.4; }
+  .timeline li.gap { flex:0 0 auto; align-self:center; padding:0 8px; font:700 13px var(--sans); color:var(--muted); white-space:nowrap; text-align:center; }
+  .timeline li.gap::before { content:""; display:block; height:2px; background:var(--line); margin:0 -8px 4px; }
+  @media (max-width: 720px) {
+    ol.timeline { flex-direction:column; overflow:visible; }
+    .timeline li.ev { width:auto; }
+    .timeline li.gap { align-self:flex-start; text-align:left; padding:6px 0 6px 18px; margin-left:14px; border-left:2px solid var(--line); }
+    .timeline li.gap::before { display:none; }
+    .score .row { grid-template-columns:1fr; }
+  }
+
   .ground { display:grid; grid-template-columns:120px 1fr; gap:20px; padding:22px 0; border-top:1px solid var(--line); }
-  .ground:first-of-type { border-top:0; }
+  .ground:first-child { border-top:0; }
   .rate { font:700 16px var(--sans); }
   .rate small { display:block; font:400 13px var(--sans); color:var(--muted); margin-top:2px; }
   .rate.strong { color:var(--ok); } .rate.arguable { color:var(--maybe); } .rate.weak { color:var(--stamp); }
@@ -85,10 +120,29 @@
   .proof { font-size:14px; font-weight:700; }
   .proof.ok { color:var(--ok); } .proof.bad { color:var(--stamp); }
   .evidence { font-size:14px; color:var(--muted); }
+  details.work { margin:8px 0; font-size:15px; }
+  details.work summary { cursor:pointer; font-weight:700; }
+  details.work ol { margin:6px 0 0; padding-left:22px; color:var(--muted); }
+  .tag { font:700 12px var(--sans); border:1px solid var(--line); border-radius:4px; padding:1px 6px; color:var(--muted); margin-left:6px; vertical-align:middle; }
   pre.page { white-space:pre-wrap; background:var(--sheet); border:1px solid var(--line); border-radius:4px; padding:12px 14px; font:15px/1.55 var(--serif); margin:10px 0 0; }
   pre.page mark { background:var(--marker); color:inherit; }
   .linkbtn { background:none; border:0; padding:0; font:700 14px var(--sans); color:var(--focus); cursor:pointer; text-decoration:underline; }
+  ul.plain { padding-left:20px; margin:0; } ul.plain li { margin-bottom:8px; }
+
+  .facts { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px 16px; }
+  .field label { display:block; font-weight:700; font-size:14px; margin-bottom:4px; }
+  .field input, .field select { width:100%; }
+  .field .src { font-size:13px; color:var(--muted); margin-top:3px; }
+  .field.empty .src { color:var(--maybe); font-weight:700; }
+  .field.edited input, .field.edited select { border-color:var(--focus); box-shadow:0 0 0 1px var(--focus); }
+  .cons { background:var(--sheet); border:1px solid var(--line); border-radius:6px; }
+  .cons .row { display:grid; grid-template-columns:170px 100px 1fr; gap:6px 16px; padding:10px 16px; border-top:1px solid var(--line); font-size:15px; }
+  .cons .row:first-child { border-top:0; }
+  .cons .detail { color:var(--muted); }
+  @media (max-width: 720px) { .cons .row { grid-template-columns:1fr; } }
+
   #letter { min-height:360px; font:16px/1.6 var(--serif); }
+  .printonly { display:none; }
   ol.path { list-style:none; counter-reset:s; padding:0; margin:0; }
   ol.path li { counter-increment:s; position:relative; padding:0 0 22px 46px; }
   ol.path li::before { content:counter(s); position:absolute; left:0; top:0; width:30px; height:30px; border-radius:50%; background:var(--ink); color:var(--paper); font:700 15px/30px var(--sans); text-align:center; }
@@ -96,24 +150,16 @@
   ol.path li:last-child::after { display:none; }
   ol.path b { display:block; }
   .fine { font-size:14px; color:var(--muted); margin-top:28px; }
-
-  .filerow { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
-  .docs .filerow .filebtn { display:inline-block; position:relative; font:700 14px var(--sans); border:1.5px solid var(--line); border-radius:8px; padding:7px 12px; cursor:pointer; background:var(--sheet); margin:0; }
-  .filebtn input { position:absolute; width:1px; height:1px; opacity:0; }
-  .filebtn:focus-within { outline:3px solid var(--focus); outline-offset:2px; }
-  .fname { font-size:14px; color:var(--muted); overflow-wrap:anywhere; }
-  .notice { border-left:4px solid var(--maybe); background:var(--sheet); padding:10px 14px; margin:0 0 10px; font-size:15px; }
-  .tally { font-weight:700; margin:0 0 12px; }
-  .printonly { display:none; }
+  .hidden { display:none !important; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  @media (max-width: 640px) { .ground { grid-template-columns:1fr; gap:8px; } }
   @media print {
-    header.top, .hero, #try, .bar, .linkbtn, footer, #notices, .tally, .verdict, #grounds, #steps, h2, .sub, .fine { display:none !important; }
+    header.top, .hero, #try, .bar, .linkbtn, footer, #notices, .tally, .verdict, #scoreboard, .noprint, h2, .sub, .fine, #grounds, #steps { display:none !important; }
     #results { display:block !important; border:0; padding:0; }
     body { background:#fff; color:#000; }
     #letter { display:none; }
     .printonly { display:block; white-space:pre-wrap; font:12pt/1.5 Georgia, serif; }
   }
-  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
-  @media (max-width: 640px) { .ground { grid-template-columns:1fr; gap:8px; } }
 </style>
 </head>
 <body>
@@ -127,12 +173,12 @@
     <div class="hero">
       <div>
         <h1>Your insurer's rejection letter should match your policy.</h1>
-        <p class="lead">ClaimBack reads both, shows where they disagree, and drafts your appeal. Every clause it cites is checked word for word against your policy.</p>
+        <p class="lead">ClaimBack reads both, works out the dates and amounts in code, shows where they disagree, and drafts your appeal. Every clause it cites is checked word for word against your policy.</p>
         <div class="cta-row">
           <button class="btn" id="heroRun">Run the sample case</button>
           <a class="btn quiet" href="#try" style="text-decoration:none">Use your own documents</a>
         </div>
-        <p class="note" style="margin-top:14px">The sample uses a fictional insurer and patient.</p>
+        <p class="note" style="margin-top:14px">The samples use fictional insurers and patients.</p>
       </div>
       <div class="exhibit" aria-label="Example: a rejection letter next to the policy clause that contradicts it">
         <div class="sheet letter">
@@ -143,22 +189,31 @@
         <div class="sheet policy">
           <div class="head">Your policy, page 3</div>
           <p class="clause">4.1 Expenses related to the treatment of a pre-existing disease and its direct complications are <mark>excluded only until 36 months of continuous coverage have been completed</mark> since the inception of the first policy.</p>
-          <span class="check">✓ Found in your policy. Cover began 01 March 2021, admission was 10 June 2025.</span>
+          <span class="check">✓ Found in your policy. Cover began 01 March 2021, admission was 10 June 2025: 51 months.</span>
         </div>
       </div>
     </div>
 
     <section class="work" id="try">
       <h2>Check a claim</h2>
-      <p class="sub">Paste or upload your policy, the rejection letter and the hospital bill, or load the sample. Nothing is saved.</p>
+      <p class="sub">Paste or upload your policy, the rejection letter and the hospital bill, or load a sample. Nothing is saved.</p>
       <p class="note" id="modeNote" role="status"></p>
       <div class="docs">
-        <div><label for="policy_text">Policy wording</label><div class="filerow"><label class="filebtn">Upload PDF or .txt<input type="file" id="policy_file" accept=".pdf,.txt,application/pdf,text/plain"></label><span class="fname" id="policy_fname"></span></div><textarea id="policy_text" placeholder="Paste the policy text. Mark pages as === PAGE 1 === if you can."></textarea></div>
-        <div><label for="letter_text">Rejection or deduction letter</label><div class="filerow"><label class="filebtn">Upload PDF or .txt<input type="file" id="letter_file" accept=".pdf,.txt,application/pdf,text/plain"></label><span class="fname" id="letter_fname"></span></div><textarea id="letter_text" placeholder="Paste the insurer's letter"></textarea></div>
-        <div><label for="bill_text">Hospital bill or discharge summary</label><div class="filerow"><label class="filebtn">Upload PDF or .txt<input type="file" id="bill_file" accept=".pdf,.txt,application/pdf,text/plain"></label><span class="fname" id="bill_fname"></span></div><textarea id="bill_text" placeholder="Paste the bill"></textarea></div>
+        <div><label for="policy_text">Policy wording</label>
+          <div class="filerow"><label class="filebtn">Upload PDF or .txt<input type="file" id="policy_file" accept=".pdf,.txt,application/pdf,text/plain"></label><span class="fname" id="policy_fname"></span></div>
+          <textarea id="policy_text" placeholder="Paste the policy text. Mark pages as === PAGE 1 === if you can."></textarea></div>
+        <div><label for="letter_text">Rejection or deduction letter</label>
+          <div class="filerow"><label class="filebtn">Upload PDF or .txt<input type="file" id="letter_file" accept=".pdf,.txt,application/pdf,text/plain"></label><span class="fname" id="letter_fname"></span></div>
+          <textarea id="letter_text" placeholder="Paste the insurer's letter"></textarea></div>
+        <div><label for="bill_text">Hospital bill or discharge summary</label>
+          <div class="filerow"><label class="filebtn">Upload PDF or .txt<input type="file" id="bill_file" accept=".pdf,.txt,application/pdf,text/plain"></label><span class="fname" id="bill_fname"></span></div>
+          <textarea id="bill_text" placeholder="Paste the bill"></textarea></div>
       </div>
       <div class="bar">
-        <button class="btn quiet" id="sampleBtn">Load the sample case</button>
+        <button class="btn quiet" id="sampleA">Load sample A: insurer is wrong</button>
+        <button class="btn quiet" id="sampleB">Load sample B: insurer is partly right</button>
+      </div>
+      <div class="bar">
         <label>Letter language
           <select id="language"><option>English</option><option>Hindi</option><option>Bengali</option></select>
         </label>
@@ -171,18 +226,56 @@
     <section id="results" class="work" aria-live="polite">
       <div id="notices"></div>
       <p class="tally" id="tally"></p>
+
+      <h2>Reason by reason</h2>
+      <div class="score" id="scoreboard"></div>
       <div class="verdict" id="verdict"></div>
-      <h2 style="margin-top:28px">Where the rejection and the policy disagree</h2>
+
+      <h2 class="noprint">Timeline</h2>
+      <ol class="timeline noprint" id="timeline" aria-label="Timeline of the claim"></ol>
+
+      <h2>Where the rejection and the policy disagree</h2>
       <div id="grounds"></div>
 
-      <h2 style="margin-top:34px">Your appeal letter</h2>
+      <div id="pointsBox">
+        <h2 class="noprint">Where the insurer may be right</h2>
+        <ul class="plain noprint" id="points"></ul>
+      </div>
+
+      <div class="noprint">
+        <h2>Facts we read</h2>
+        <p class="sub">Every check above is calculated from these values. If one was read wrongly, or you want to try a what-if, change it and the results update. Values you change are outlined.</p>
+        <div class="facts" id="facts"></div>
+        <div class="bar">
+          <button class="btn quiet small" id="resetBtn">Reset to what was read</button>
+          <button class="btn quiet small" id="rebuildBtn">Rebuild the letter from these facts</button>
+          <span class="note" id="rebuildNote"></span>
+        </div>
+
+        <h2>Things to confirm or fix</h2>
+        <div class="cons" id="consistency"></div>
+        <ul class="plain" id="assumptions" style="margin-top:10px"></ul>
+      </div>
+
+      <h2>Your appeal letter</h2>
       <p class="sub">Edit the bracketed parts, then send it to the insurer's Grievance Officer.</p>
       <textarea id="letter"></textarea>
       <div class="bar"><button class="btn quiet" id="copyBtn">Copy letter</button><button class="btn quiet" id="dlBtn">Download letter</button><button class="btn quiet" id="printBtn">Print or save as PDF</button></div>
       <div id="letterPrint" class="printonly" aria-hidden="true"></div>
 
-      <h2 style="margin-top:34px">What to do next</h2>
-      <ol class="path" id="steps"></ol>
+      <div class="noprint">
+        <h2>Follow-up reminder</h2>
+        <p class="sub">Add a calendar reminder for when the insurer's reply is due.</p>
+        <div class="bar" style="margin-top:0">
+          <label>I will send it on <input type="date" id="sendDate"></label>
+          <label>Days to wait for a reply <input type="number" id="waitDays" min="1" max="365" style="width:90px"></label>
+          <button class="btn quiet small" id="icsBtn">Download reminder (.ics)</button>
+        </div>
+        <p class="note" id="icsNote"></p>
+
+        <h2>What to do next</h2>
+        <ol class="path" id="steps"></ol>
+      </div>
       <p class="fine" id="disclaimer"></p>
     </section>
   </main>
@@ -190,6 +283,7 @@
   <footer>ClaimBack prepares an appeal. It is not legal advice, and it does not file anything for you. Built for a buildathon.</footer>
 </div>
 
+<script src="checks.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>

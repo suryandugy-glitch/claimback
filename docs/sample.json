@@ -1,54 +1,771 @@
 {
- "policy": "=== PAGE 1 ===\nSAMPLE HEALTH INSURANCE CO. (fictional company, demonstration only)\nFAMILY HEALTH SHIELD - POLICY WORDING\nPolicy No: SHI-2021-FHS-004417\nInsured: Ramesh Kumar Das\nSum Insured: Rs 5,00,000\nFirst policy inception date: 01 March 2021\nRenewals: 2022, 2023, 2024 and 2025, each without a break in cover\n\n=== PAGE 2 ===\nSECTION 2. DEFINITIONS\n2.1 Pre-Existing Disease (PED) means any condition, ailment or injury diagnosed by a physician within 48 months prior to the inception date of the first policy issued by the Company.\n2.2 Emergency means a sudden medical condition requiring immediate admission to prevent death or serious harm.\n\n=== PAGE 3 ===\nSECTION 4. WAITING PERIODS\n4.1 Expenses related to the treatment of a pre-existing disease and its direct complications are excluded only until 36 months of continuous coverage have been completed since the inception of the first policy.\n4.2 After the waiting period in 4.1 has been completed, pre-existing diseases are covered on the same terms as any other illness.\n4.3 Waiting periods are counted from the first policy inception date, and continue across renewals made without a break.\n\n=== PAGE 4 ===\nSECTION 5. ROOM RENT\n5.1 Room rent is covered up to 1% of the Sum Insured per day, which is Rs 5,000 per day for this policy.\n5.2 A proportionate deduction on other expenses applies only when the room rent actually charged exceeds the limit in 5.1.\n\n=== PAGE 5 ===\nSECTION 7. CLAIM INTIMATION\n7.1 In an emergency admission, the Insured or the hospital should inform the Company within 48 hours of admission.\n7.2 Delay in intimation shall not by itself be a ground for rejecting a claim if the Insured shows that earlier intimation was not reasonably possible.\n\n=== PAGE 6 ===\nSECTION 9. GRIEVANCES\n9.1 A policyholder who is dissatisfied with a decision may write to the Company's Grievance Officer, who shall reply in writing within 15 days.\n9.2 If the grievance is not resolved to the policyholder's satisfaction, the policyholder may approach the Insurance Ombudsman.\n",
- "letter": "SAMPLE HEALTH INSURANCE CO. (fictional company, demonstration only)\nDate: 02 September 2025\nRef: SHI/CLM/2025/088231\n\nTo: Mr Ramesh Kumar Das\nSubject: Repudiation of claim - Policy No. SHI-2021-FHS-004417\n\nDear Sir,\n\nWe have reviewed your claim of Rs 1,80,000 for hospitalisation at Sunrise Heart Hospital from 10 June 2025 to 15 June 2025. After examination, your claim is repudiated for the following reasons:\n\n1. The treating hospital records state that you have been a known hypertensive since February 2019. Hypertension is a pre-existing disease and treatment of its complications is excluded under the policy.\n2. The room rent charged exceeded the eligible limit under your policy.\n3. Intimation of the emergency admission was received by us on 13 June 2025, beyond the stipulated period.\n\nThis decision is final.\n\nRegards,\nClaims Department\nSample Health Insurance Co.\n",
- "bill": "SUNRISE HEART HOSPITAL (fictional, demonstration only)\nFINAL BILL AND DISCHARGE SUMMARY\n\nPatient: Ramesh Kumar Das\nAdmission: 10 June 2025 (emergency, via casualty)\nDischarge: 15 June 2025\nDiagnosis: Acute coronary syndrome; angioplasty with stent\nHistory: Known hypertensive since February 2019, on regular medication\nInsurer intimation made by hospital: 13 June 2025\n\nITEMISED BILL\nRoom rent, single room, 5 nights at Rs 4,500 per day: Rs 22,500\nCardiologist and procedure charges: Rs 85,000\nCoronary stent: Rs 40,000\nInvestigations and imaging: Rs 12,000\nPharmacy and consumables: Rs 14,500\nNursing charges: Rs 6,000\nTOTAL: Rs 1,80,000\n",
- "demo": {
-  "rejection_reason": "Claim of Rs 1,80,000 repudiated in full, citing (1) pre-existing hypertension, (2) room rent above the eligible limit, (3) late intimation of the emergency admission.",
-  "claimed_amount": "Rs 1,80,000",
-  "overall_assessment": "The main ground for rejection (pre-existing disease) appears to ignore the policy's own 36-month waiting period, which ended well before admission. The room rent ground appears factually wrong. The late intimation ground has some textual support, but the policy softens it.",
-  "grounds": [
-   {
-    "title": "Pre-existing disease exclusion has expired",
-    "strength": "strong",
-    "finding": "The insurer treats the 2019 hypertension diagnosis as a reason to exclude the claim. The policy excludes pre-existing diseases only until 36 months of continuous coverage are complete. Cover began on 01 March 2021 and was renewed without a break, so the waiting period ended on 01 March 2024. Admission was on 10 June 2025, about 51 months after inception.",
-    "clause_ref": "Clause 4.1",
-    "clause_quote": "Expenses related to the treatment of a pre-existing disease and its direct complications are excluded only until 36 months of continuous coverage have been completed since the inception of the first policy.",
-    "evidence_from_documents": "Rejection letter: known hypertensive since February 2019. Bill: admission 10 June 2025. Policy page 1: first inception 01 March 2021, renewals without a break."
-   },
-   {
-    "title": "Room rent was within the limit",
-    "strength": "strong",
-    "finding": "The insurer says room rent exceeded the eligible limit. The policy limit is Rs 5,000 per day and the hospital charged Rs 4,500 per day, so no proportionate deduction applies.",
-    "clause_ref": "Clause 5.1",
-    "clause_quote": "Room rent is covered up to 1% of the Sum Insured per day, which is Rs 5,000 per day for this policy.",
-    "evidence_from_documents": "Bill: single room, 5 nights at Rs 4,500 per day."
-   },
-   {
-    "title": "Late intimation should not defeat the claim",
-    "strength": "arguable",
-    "finding": "Intimation reached the insurer on 13 June 2025, about 72 hours after the emergency admission on 10 June, which is later than the 48 hours in clause 7.1. However, clause 7.2 says delay alone is not a ground for rejection if earlier intimation was not reasonably possible. This depends on the patient being able to show why earlier intimation was not possible, so it is weaker than the other two grounds.",
-    "clause_ref": "Clause 7.2",
-    "clause_quote": "Delay in intimation shall not by itself be a ground for rejecting a claim if the Insured shows that earlier intimation was not reasonably possible.",
-    "evidence_from_documents": "Bill: emergency admission on 10 June 2025, intimation on 13 June 2025."
+ "samples": {
+  "a": {
+   "bill": "SUNRISE HEART HOSPITAL (fictional, demonstration only)\nFINAL BILL AND DISCHARGE SUMMARY\n\nPatient: Ramesh Kumar Das\nAdmission: 10 June 2025 (emergency, via casualty)\nDischarge: 15 June 2025\nDiagnosis: Acute coronary syndrome; angioplasty with stent\nHistory: Known hypertensive since February 2019, on regular medication\nInsurer intimation made by hospital: 13 June 2025\n\nITEMISED BILL\nRoom rent, single room, 5 nights at Rs 4,500 per day: Rs 22,500\nCardiologist and procedure charges: Rs 85,000\nCoronary stent: Rs 40,000\nInvestigations and imaging: Rs 12,000\nPharmacy and consumables: Rs 14,500\nNursing charges: Rs 6,000\nTOTAL: Rs 1,80,000\n",
+   "label": "Insurer is wrong",
+   "letter": "SAMPLE HEALTH INSURANCE CO. (fictional company, demonstration only)\nDate: 02 September 2025\nRef: SHI/CLM/2025/088231\n\nTo: Mr Ramesh Kumar Das\nSubject: Repudiation of claim - Policy No. SHI-2021-FHS-004417\n\nDear Sir,\n\nWe have reviewed your claim of Rs 1,80,000 for hospitalisation at Sunrise Heart Hospital from 10 June 2025 to 15 June 2025. After examination, your claim is repudiated for the following reasons:\n\n1. The treating hospital records state that you have been a known hypertensive since February 2019. Hypertension is a pre-existing disease and treatment of its complications is excluded under the policy.\n2. The room rent charged exceeded the eligible limit under your policy.\n3. Intimation of the emergency admission was received by us on 13 June 2025, beyond the stipulated period.\n\nThis decision is final.\n\nRegards,\nClaims Department\nSample Health Insurance Co.\n",
+   "policy": "=== PAGE 1 ===\nSAMPLE HEALTH INSURANCE CO. (fictional company, demonstration only)\nFAMILY HEALTH SHIELD - POLICY WORDING\nPolicy No: SHI-2021-FHS-004417\nInsured: Ramesh Kumar Das\nSum Insured: Rs 5,00,000\nFirst policy inception date: 01 March 2021\nRenewals: 2022, 2023, 2024 and 2025, each without a break in cover\n\n=== PAGE 2 ===\nSECTION 2. DEFINITIONS\n2.1 Pre-Existing Disease (PED) means any condition, ailment or injury diagnosed by a physician within 48 months prior to the inception date of the first policy issued by the Company.\n2.2 Emergency means a sudden medical condition requiring immediate admission to prevent death or serious harm.\n\n=== PAGE 3 ===\nSECTION 4. WAITING PERIODS\n4.1 Expenses related to the treatment of a pre-existing disease and its direct complications are excluded only until 36 months of continuous coverage have been completed since the inception of the first policy.\n4.2 After the waiting period in 4.1 has been completed, pre-existing diseases are covered on the same terms as any other illness.\n4.3 Waiting periods are counted from the first policy inception date, and continue across renewals made without a break.\n\n=== PAGE 4 ===\nSECTION 5. ROOM RENT\n5.1 Room rent is covered up to 1% of the Sum Insured per day, which is Rs 5,000 per day for this policy.\n5.2 A proportionate deduction on other expenses applies only when the room rent actually charged exceeds the limit in 5.1.\n\n=== PAGE 5 ===\nSECTION 7. CLAIM INTIMATION\n7.1 In an emergency admission, the Insured or the hospital should inform the Company within 48 hours of admission.\n7.2 Delay in intimation shall not by itself be a ground for rejecting a claim if the Insured shows that earlier intimation was not reasonably possible.\n\n=== PAGE 6 ===\nSECTION 9. GRIEVANCES\n9.1 A policyholder who is dissatisfied with a decision may write to the Company's Grievance Officer, who shall reply in writing within 15 days.\n9.2 If the grievance is not resolved to the policyholder's satisfaction, the policyholder may approach the Insurance Ombudsman.\n",
+   "result": {
+    "assumptions": [],
+    "citations_verified": 3,
+    "cited": [
+     "pre_existing",
+     "room_rent",
+     "intimation"
+    ],
+    "claimed_amount": "Rs 1,80,000",
+    "clauses": {
+     "grievance": {
+      "id": "9.1",
+      "page": 6,
+      "quote": "A policyholder who is dissatisfied with a decision may write to the Company's Grievance Officer, who shall reply in writing within 15 days.",
+      "ref": "Clause 9.1"
+     },
+     "intimation": {
+      "id": "7.1",
+      "page": 5,
+      "quote": "In an emergency admission, the Insured or the hospital should inform the Company within 48 hours of admission.",
+      "ref": "Clause 7.1"
+     },
+     "intimation_relief": {
+      "id": "7.2",
+      "page": 5,
+      "quote": "Delay in intimation shall not by itself be a ground for rejecting a claim if the Insured shows that earlier intimation was not reasonably possible.",
+      "ref": "Clause 7.2"
+     },
+     "ombudsman": {
+      "id": "9.2",
+      "page": 6,
+      "quote": "If the grievance is not resolved to the policyholder's satisfaction, the policyholder may approach the Insurance Ombudsman.",
+      "ref": "Clause 9.2"
+     },
+     "ped_definition": {
+      "id": "2.1",
+      "page": 2,
+      "quote": "Pre-Existing Disease (PED) means any condition, ailment or injury diagnosed by a physician within 48 months prior to the inception date of the first policy issued by the Company.",
+      "ref": "Clause 2.1"
+     },
+     "ped_waiting": {
+      "id": "4.1",
+      "page": 3,
+      "quote": "Expenses related to the treatment of a pre-existing disease and its direct complications are excluded only until 36 months of continuous coverage have been completed since the inception of the first policy.",
+      "ref": "Clause 4.1"
+     },
+     "proportionate": {
+      "id": "5.2",
+      "page": 4,
+      "quote": "A proportionate deduction on other expenses applies only when the room rent actually charged exceeds the limit in 5.1.",
+      "ref": "Clause 5.2"
+     },
+     "room_rent": {
+      "id": "5.1",
+      "page": 4,
+      "quote": "Room rent is covered up to 1% of the Sum Insured per day, which is Rs 5,000 per day for this policy.",
+      "ref": "Clause 5.1"
+     }
+    },
+    "consistency": [
+     {
+      "detail": "The policy and the bill name the same person: Ramesh Kumar Das.",
+      "label": "Patient name",
+      "status": "ok"
+     },
+     {
+      "detail": "The policy and the letter show the same number: SHI-2021-FHS-004417.",
+      "label": "Policy number",
+      "status": "ok"
+     },
+     {
+      "detail": "The letter and the bill both show Rs 1,80,000.",
+      "label": "Amount claimed",
+      "status": "ok"
+     },
+     {
+      "detail": "The 6 bill items add up to the stated total of Rs 1,80,000.",
+      "label": "Bill arithmetic",
+      "status": "ok"
+     },
+     {
+      "detail": "The letter and the bill both show 10 June 2025.",
+      "label": "Admission date",
+      "status": "ok"
+     },
+     {
+      "detail": "The letter and the bill both show 15 June 2025.",
+      "label": "Discharge date",
+      "status": "ok"
+     },
+     {
+      "detail": "The insurer and the hospital both say 13 June 2025.",
+      "label": "Intimation date",
+      "status": "ok"
+     }
+    ],
+    "disclaimer": "ClaimBack helps you prepare and file a stronger appeal. It is not legal advice. Review everything before sending.",
+    "escalation": [
+     {
+      "detail": "Policy Clause 9.1 says the Grievance Officer replies in writing within 15 days. Send by a method that gives proof of delivery (email plus registered post) and note the date.",
+      "step": "Send the grievance letter to the insurer's Grievance Officer",
+      "when": "Now"
+     },
+     {
+      "detail": "Policy Clause 9.2 allows this. Check the current Ombudsman complaint rules, required forms and time limits on the official Ombudsman website before filing, and keep every reply from the insurer.",
+      "step": "If there is no reply or the reply is unsatisfactory, approach the Insurance Ombudsman",
+      "when": "After the Grievance Officer replies or the time limit passes"
+     },
+     {
+      "detail": "Policy wording, the insurer's letter, final bill, discharge summary, your grievance letter with proof of dispatch, and any reply received.",
+      "step": "Keep a complete document set",
+      "when": "Throughout"
+     }
+    ],
+    "fact_info": [
+     {
+      "editable": true,
+      "key": "inception",
+      "label": "Policy start (first inception)",
+      "page": 1,
+      "snippet": "First policy inception date: 01 March 2021",
+      "source": "policy",
+      "type": "date"
+     },
+     {
+      "editable": true,
+      "key": "ped_waiting_months",
+      "label": "Waiting period for pre-existing disease (months)",
+      "page": 3,
+      "snippet": "Expenses related to the treatment of a pre-existing disease and its direct complications are excluded only until 36 months of continuous coverage have been completed since the inception of the first p",
+      "source": "policy",
+      "type": "int"
+     },
+     {
+      "editable": true,
+      "key": "continuous_cover",
+      "label": "Cover renewed every year without a break",
+      "page": 1,
+      "snippet": "Renewals: 2022, 2023, 2024 and 2025, each without a break",
+      "source": "policy",
+      "type": "bool"
+     },
+     {
+      "editable": true,
+      "key": "admission",
+      "label": "Admission date",
+      "page": 1,
+      "snippet": "Admission: 10 June 2025",
+      "source": "bill",
+      "type": "date"
+     },
+     {
+      "editable": true,
+      "key": "insurer_intimation",
+      "label": "Date the insurer says it was told",
+      "page": 1,
+      "snippet": "Intimation of the emergency admission was received by us on 13 June 2025",
+      "source": "letter",
+      "type": "date"
+     },
+     {
+      "editable": true,
+      "key": "hospital_intimation",
+      "label": "Date the hospital says it informed the insurer",
+      "page": 1,
+      "snippet": "intimation made by hospital: 13 June 2025",
+      "source": "bill",
+      "type": "date"
+     },
+     {
+      "editable": true,
+      "key": "intimation_window_hours",
+      "label": "Intimation window in the policy (hours)",
+      "page": 5,
+      "snippet": "In an emergency admission, the Insured or the hospital should inform the Company within 48 hours of admission.",
+      "source": "policy",
+      "type": "int"
+     },
+     {
+      "editable": true,
+      "key": "room_limit_per_day",
+      "label": "Room rent limit per day (Rs)",
+      "page": 4,
+      "snippet": "Room rent is covered up to 1% of the Sum Insured per day, which is Rs 5,000 per day for this policy.",
+      "source": "policy",
+      "type": "int"
+     },
+     {
+      "editable": true,
+      "key": "room_rate_per_day",
+      "label": "Room rent charged per day (Rs)",
+      "page": 1,
+      "snippet": "Room rent, single room, 5 nights at Rs 4,500",
+      "source": "bill",
+      "type": "int"
+     },
+     {
+      "editable": true,
+      "key": "room_nights",
+      "label": "Nights in the room",
+      "page": 1,
+      "snippet": "Room rent, single room, 5 nights at Rs 4,500",
+      "source": "bill",
+      "type": "int"
+     },
+     {
+      "editable": true,
+      "key": "bill_total",
+      "label": "Bill total (Rs)",
+      "page": 1,
+      "snippet": "",
+      "source": "bill",
+      "type": "int"
+     },
+     {
+      "editable": true,
+      "key": "repudiated_in_full",
+      "label": "Insurer rejected the whole claim",
+      "page": 1,
+      "snippet": "",
+      "source": "letter",
+      "type": "bool"
+     },
+     {
+      "editable": false,
+      "key": "discharge",
+      "label": "Discharge date",
+      "page": 1,
+      "snippet": "Discharge: 15 June 2025",
+      "source": "bill",
+      "type": "date"
+     },
+     {
+      "editable": false,
+      "key": "sum_insured",
+      "label": "Sum insured (Rs)",
+      "page": 1,
+      "snippet": "Sum Insured: Rs 5,00,000",
+      "source": "policy",
+      "type": "int"
+     },
+     {
+      "editable": false,
+      "key": "letter_claimed",
+      "label": "Amount claimed per the letter (Rs)",
+      "page": 1,
+      "snippet": "claim of Rs 1,80,000",
+      "source": "letter",
+      "type": "int"
+     },
+     {
+      "editable": false,
+      "key": "condition_since",
+      "label": "Condition known since",
+      "page": 1,
+      "snippet": "Known hypertensive since February 2019",
+      "source": "bill",
+      "type": "date"
+     }
+    ],
+    "facts": {
+     "admission": "2025-06-10",
+     "bill_lines_count": 6,
+     "bill_lines_sum": 180000,
+     "bill_total": 180000,
+     "condition_since": "2019-02-01",
+     "continuous_cover": true,
+     "discharge": "2025-06-15",
+     "grievance_days": 15,
+     "hospital_intimation": "2025-06-13",
+     "hospital_name": "Sunrise Heart Hospital",
+     "inception": "2021-03-01",
+     "insured_name": "Ramesh Kumar Das",
+     "insurer_intimation": "2025-06-13",
+     "insurer_name": "SAMPLE HEALTH INSURANCE CO.",
+     "intimation_window_hours": 48,
+     "letter_admission": "2025-06-10",
+     "letter_claimed": 180000,
+     "letter_date": "2025-09-02",
+     "letter_discharge": "2025-06-15",
+     "letter_name": "Mr Ramesh Kumar Das",
+     "letter_policy_no": "SHI-2021-FHS-004417",
+     "letter_ref": "SHI/CLM/2025/088231",
+     "patient_name": "Ramesh Kumar Das",
+     "ped_lookback_months": 48,
+     "ped_waiting_months": 36,
+     "policy_no": "SHI-2021-FHS-004417",
+     "repudiated_in_full": true,
+     "room_limit_per_day": 5000,
+     "room_nights": 5,
+     "room_rate_per_day": 4500,
+     "sum_insured": 500000
+    },
+    "grounds": [
+     {
+      "category": "pre_existing",
+      "clause_page": 3,
+      "clause_quote": "Expenses related to the treatment of a pre-existing disease and its direct complications are excluded only until 36 months of continuous coverage have been completed since the inception of the first policy.",
+      "clause_ref": "Clause 4.1",
+      "computation": [
+       "Cover began on 01 March 2021.",
+       "36 months of continuous coverage ended on 01 March 2024.",
+       "Admission on 10 June 2025 is 51 months after inception (15 months after the waiting period ended)."
+      ],
+      "evidence_from_documents": "Policy: cover began 01 March 2021. Bill: admission 10 June 2025.",
+      "finding": "The insurer relies on a pre-existing condition. Your policy excludes pre-existing diseases only until 36 months of continuous coverage are complete. Cover began on 01 March 2021, so that period ended on 01 March 2024. Admission on 10 June 2025 was 51 months after inception, 15 months after the waiting period ended.",
+      "letter_point": "Your letter relies on a pre-existing condition. Clause 4.1 of my policy excludes pre-existing diseases only until 36 months of continuous coverage are complete: \"Expenses related to the treatment of a pre-existing disease and its direct complications are excluded only until 36 months of continuous coverage have been completed since the inception of the first policy.\" My first policy began on 01 March 2021 and has been renewed without a break, so that period ended on 01 March 2024. My admission on 10 June 2025 was 51 months after inception.",
+      "source": "rules",
+      "strength": "strong",
+      "title": "The pre-existing disease waiting period had already ended",
+      "verified": true
+     },
+     {
+      "category": "room_rent",
+      "clause_page": 4,
+      "clause_quote": "Room rent is covered up to 1% of the Sum Insured per day, which is Rs 5,000 per day for this policy.",
+      "clause_ref": "Clause 5.1",
+      "computation": [
+       "Charged Rs 4,500 per day against a limit of Rs 5,000 per day."
+      ],
+      "evidence_from_documents": "Bill: Rs 4,500 per day. Policy: limit Rs 5,000 per day.",
+      "finding": "The insurer says room rent exceeded the eligible limit. Your policy covers room rent up to Rs 5,000 per day and the hospital charged Rs 4,500 per day, so no room-rent deduction applies.",
+      "letter_point": "Your letter says the room rent exceeded the eligible limit. Clause 5.1 of my policy covers room rent up to Rs 5,000 per day. I was charged Rs 4,500 per day, which is within the limit, so no room-rent deduction applies.",
+      "source": "rules",
+      "strength": "strong",
+      "title": "Room rent was within the policy limit",
+      "verified": true
+     },
+     {
+      "category": "intimation",
+      "clause_page": 5,
+      "clause_quote": "Delay in intimation shall not by itself be a ground for rejecting a claim if the Insured shows that earlier intimation was not reasonably possible.",
+      "clause_ref": "Clause 7.2",
+      "computation": [
+       "Admission 10 June 2025, intimation 13 June 2025: about 72 hours against a 48-hour window.",
+       "The policy softens the rule if earlier intimation was not reasonably possible."
+      ],
+      "evidence_from_documents": "Admission 10 June 2025; intimation 13 June 2025.",
+      "finding": "Intimation reached the insurer on 13 June 2025, about 72 hours after admission on 10 June 2025, later than the 48 hours in your policy. However, your policy says delay alone is not a ground for rejection if earlier intimation was not reasonably possible. This depends on you showing why, so it is weaker than the other grounds.",
+      "letter_point": "I was admitted as an emergency and intimation reached you on 13 June 2025. Clause 7.2 of my policy provides: \"Delay in intimation shall not by itself be a ground for rejecting a claim if the Insured shows that earlier intimation was not reasonably possible.\" [Add your own explanation of why earlier intimation was not possible, for example ICU admission.]",
+      "source": "rules",
+      "strength": "arguable",
+      "title": "Late intimation should not defeat the claim",
+      "verified": true
+     }
+    ],
+    "insurer_points": [
+     "Your records show the condition from February 2019, 25 months before cover began. That is inside the 48-month look-back in your policy's definition, so it does count as pre-existing. It does not end the matter, because the waiting period had already ended."
+    ],
+    "letter": "To,\nThe Grievance Officer\nSAMPLE HEALTH INSURANCE CO.\n\nDate: [DATE]\n\nSubject: Grievance against decision on claim Ref SHI/CLM/2025/088231 - Policy No. SHI-2021-FHS-004417\n\nDear Sir/Madam,\n\nI, Ramesh Kumar Das, am writing under Clause 9.1 of my policy to contest your letter dated 02 September 2025 repudiating my claim of Rs 1,80,000 for hospitalisation from 10 June 2025 to 15 June 2025. I request you to reconsider for the following reasons.\n\n1. The pre-existing disease waiting period had already ended. Your letter relies on a pre-existing condition. Clause 4.1 of my policy excludes pre-existing diseases only until 36 months of continuous coverage are complete: \"Expenses related to the treatment of a pre-existing disease and its direct complications are excluded only until 36 months of continuous coverage have been completed since the inception of the first policy.\" My first policy began on 01 March 2021 and has been renewed without a break, so that period ended on 01 March 2024. My admission on 10 June 2025 was 51 months after inception.\n\n2. Room rent was within the policy limit. Your letter says the room rent exceeded the eligible limit. Clause 5.1 of my policy covers room rent up to Rs 5,000 per day. I was charged Rs 4,500 per day, which is within the limit, so no room-rent deduction applies.\n\n3. Late intimation should not defeat the claim. I was admitted as an emergency and intimation reached you on 13 June 2025. Clause 7.2 of my policy provides: \"Delay in intimation shall not by itself be a ground for rejecting a claim if the Insured shows that earlier intimation was not reasonably possible.\" [Add your own explanation of why earlier intimation was not possible, for example ICU admission.]\n\nI therefore request you to withdraw or recompute the decision to the extent set out above, and to reply in writing within 15 days as provided in Clause 9.1. If the grievance is not resolved, I will approach the Insurance Ombudsman.\n\nYours faithfully,\nRamesh Kumar Das\n[CONTACT DETAILS]\nEnclosures: policy copy, the insurer's letter, hospital bill and discharge summary",
+    "mode": "rules",
+    "notices": [],
+    "overall_assessment": "Your policy contradicts the insurer on: Pre-existing disease, Room rent limit, Late intimation.",
+    "policy_pages": [
+     {
+      "page": 1,
+      "text": "SAMPLE HEALTH INSURANCE CO. (fictional company, demonstration only)\nFAMILY HEALTH SHIELD - POLICY WORDING\nPolicy No: SHI-2021-FHS-004417\nInsured: Ramesh Kumar Das\nSum Insured: Rs 5,00,000\nFirst policy inception date: 01 March 2021\nRenewals: 2022, 2023, 2024 and 2025, each without a break in cover"
+     },
+     {
+      "page": 2,
+      "text": "SECTION 2. DEFINITIONS\n2.1 Pre-Existing Disease (PED) means any condition, ailment or injury diagnosed by a physician within 48 months prior to the inception date of the first policy issued by the Company.\n2.2 Emergency means a sudden medical condition requiring immediate admission to prevent death or serious harm."
+     },
+     {
+      "page": 3,
+      "text": "SECTION 4. WAITING PERIODS\n4.1 Expenses related to the treatment of a pre-existing disease and its direct complications are excluded only until 36 months of continuous coverage have been completed since the inception of the first policy.\n4.2 After the waiting period in 4.1 has been completed, pre-existing diseases are covered on the same terms as any other illness.\n4.3 Waiting periods are counted from the first policy inception date, and continue across renewals made without a break."
+     },
+     {
+      "page": 4,
+      "text": "SECTION 5. ROOM RENT\n5.1 Room rent is covered up to 1% of the Sum Insured per day, which is Rs 5,000 per day for this policy.\n5.2 A proportionate deduction on other expenses applies only when the room rent actually charged exceeds the limit in 5.1."
+     },
+     {
+      "page": 5,
+      "text": "SECTION 7. CLAIM INTIMATION\n7.1 In an emergency admission, the Insured or the hospital should inform the Company within 48 hours of admission.\n7.2 Delay in intimation shall not by itself be a ground for rejecting a claim if the Insured shows that earlier intimation was not reasonably possible."
+     },
+     {
+      "page": 6,
+      "text": "SECTION 9. GRIEVANCES\n9.1 A policyholder who is dissatisfied with a decision may write to the Company's Grievance Officer, who shall reply in writing within 15 days.\n9.2 If the grievance is not resolved to the policyholder's satisfaction, the policyholder may approach the Insurance Ombudsman."
+     }
+    ],
+    "reasons": [
+     {
+      "category": "pre_existing",
+      "detail": "Waiting period ended 01 March 2024, 15 months before admission.",
+      "label": "Pre-existing disease",
+      "status": "rebutted",
+      "strength": "strong"
+     },
+     {
+      "category": "room_rent",
+      "detail": "Rs 4,500 per day is within the Rs 5,000 limit.",
+      "label": "Room rent limit",
+      "status": "rebutted",
+      "strength": "strong"
+     },
+     {
+      "category": "intimation",
+      "detail": "About 72 hours, late, but the policy softens the rule.",
+      "label": "Late intimation",
+      "status": "rebutted",
+      "strength": "arguable"
+     }
+    ],
+    "rejection_reason": "(1) The treating hospital records state that you have been a known hypertensive since February 2019. Hypertension is a pre-existing disease and treatment of its complications is excluded under the policy. (2) The room rent charged exceeded the eligible limit under your policy. (3) Intimation of the emergency admission was received by us on 13 June 2025, beyond the stipulated period."
    }
-  ],
-  "letter": "To,\nThe Grievance Officer\nSample Health Insurance Co.\n\nDate: [DATE]\n\nSubject: Grievance against repudiation of claim Ref SHI/CLM/2025/088231 - Policy No. SHI-2021-FHS-004417\n\nDear Sir/Madam,\n\nI, Ramesh Kumar Das, am writing under Section 9.1 of my policy to contest your letter dated 02 September 2025 repudiating my claim of Rs 1,80,000 for hospitalisation from 10 June 2025 to 15 June 2025. I request you to reconsider and settle the claim for the following reasons.\n\n1. Pre-existing disease. Your letter relies on a hypertension diagnosis in February 2019. Clause 4.1 of the policy excludes pre-existing diseases \"only until 36 months of continuous coverage have been completed since the inception of the first policy.\" My first policy began on 01 March 2021 and has been renewed every year without a break, so the 36 months ended on 01 March 2024. My admission on 10 June 2025 was about 51 months after inception. Clause 4.2 states that after this period pre-existing diseases are covered on the same terms as any other illness.\n\n2. Room rent. Clause 5.1 allows room rent of Rs 5,000 per day. I was charged Rs 4,500 per day, which is within the limit. Under clause 5.2 a proportionate deduction applies only when the room rent exceeds the limit, so no deduction is justified.\n\n3. Intimation. I was admitted as an emergency with acute chest pain, and intimation was given on 13 June 2025. Clause 7.2 provides that delay in intimation is not by itself a ground for rejection if earlier intimation was not reasonably possible. [Add your own explanation of why earlier intimation was not possible, for example ICU admission.]\n\nI therefore request you to withdraw the repudiation and settle the claim in full, and to reply in writing within 15 days as provided in clause 9.1. If the grievance is not resolved, I will approach the Insurance Ombudsman.\n\nYours faithfully,\nRamesh Kumar Das\n[Contact details]\nEnclosures: policy copy, repudiation letter, hospital bill and discharge summary",
-  "escalation": [
-   {
-    "step": "Send the grievance letter to the insurer's Grievance Officer",
-    "detail": "Policy clause 9.1 says the Grievance Officer replies in writing within 15 days. Send by a method that gives proof of delivery (email plus registered post) and note the date.",
-    "when": "Now"
-   },
-   {
-    "step": "If there is no reply or the reply is unsatisfactory, approach the Insurance Ombudsman",
-    "detail": "Policy clause 9.2 allows this. Check the current Ombudsman complaint rules, required forms and time limits on the official Ombudsman website before filing, and keep every reply from the insurer.",
-    "when": "After the Grievance Officer replies or the 15 days pass"
-   },
-   {
-    "step": "Keep a complete document set",
-    "detail": "Policy wording, repudiation letter, final bill, discharge summary, your grievance letter with proof of dispatch, and any reply received.",
-    "when": "Throughout"
+  },
+  "b": {
+   "bill": "LOTUS CITY HOSPITAL (fictional, demonstration only)\nFINAL BILL AND DISCHARGE SUMMARY\n\nPatient: Sunita Devi Sharma\nAdmission: 20/07/2025\nDischarge: 24/07/2025\nDiagnosis: Diabetic ketoacidosis with infection, managed in ICU\nInsurer intimation made by hospital: 21/07/2025\n\nITEMISED BILL\nRoom rent, 4 nights at ₹5,000 per day: ₹20,000\nPhysician and specialist fees: ₹35,000\nInvestigations: ₹18,000\nPharmacy and consumables: ₹32,000\nNursing charges: ₹15,000\nTOTAL: ₹1,20,000\n",
+   "label": "Insurer is partly right",
+   "letter": "EXAMPLE HEALTH INSURANCE LTD (fictional company, demonstration only)\nDate: 12/09/2025\nRef: EHI/CL/2025/55120\n\nTo: Mrs Sunita Devi Sharma\nSubject: Rejection of claim - Policy Number: ECP/2024/778120\n\nDear Madam,\n\nWe have examined your claim of ₹1,20,000 for hospitalisation at Lotus City Hospital from 20/07/2025 to 24/07/2025. The claim is rejected for the following reasons:\n\n1. The records show you have had diabetes since March 2022. This is a pre-existing disease and is not payable under the policy.\n2. The room rent charged was higher than the limit in your policy.\n\nRegards,\nClaims Team\n",
+   "policy": "=== PAGE 1 ===\nEXAMPLE HEALTH INSURANCE LTD (fictional company, demonstration only)\nSECURE CARE PLAN - POLICY SCHEDULE\nPolicy Number: ECP/2024/778120\nName of Insured: Sunita Devi Sharma\nSum Insured: ₹3,00,000\nDate of commencement: 15/01/2024\nRenewals: 2025, without a break in cover\n\n=== PAGE 2 ===\nSECTION 2. DEFINITIONS\n2.1 Pre-Existing Disease means any condition, ailment or injury diagnosed by a physician within 48 months prior to the date of commencement of the first policy.\n\n=== PAGE 3 ===\nSECTION 4. WAITING PERIODS\n4.1 Pre-existing diseases and their complications are not covered until 36 months of continuous coverage have been completed from the date of commencement.\n\n=== PAGE 4 ===\nSECTION 5. ROOM RENT\n5.1 Room rent is limited to 1% of the Sum Insured per day, that is ₹3,000 per day.\n5.2 If the room rent charged is higher than this limit, all other admissible expenses are reduced in the same proportion (proportionate deduction).\n\n=== PAGE 5 ===\nSECTION 9. GRIEVANCES\n9.1 A policyholder who is dissatisfied with a decision may write to the Grievance Officer, who shall reply in writing within 15 days.\n9.2 If the grievance is not resolved, the policyholder may approach the Insurance Ombudsman.\n",
+   "result": {
+    "assumptions": [
+     "Dates written like 03/04/2025 are read as day/month/year."
+    ],
+    "citations_verified": 1,
+    "cited": [
+     "pre_existing",
+     "room_rent"
+    ],
+    "claimed_amount": "Rs 1,20,000",
+    "clauses": {
+     "grievance": {
+      "id": "9.1",
+      "page": 5,
+      "quote": "A policyholder who is dissatisfied with a decision may write to the Grievance Officer, who shall reply in writing within 15 days.",
+      "ref": "Clause 9.1"
+     },
+     "ombudsman": {
+      "id": "9.2",
+      "page": 5,
+      "quote": "If the grievance is not resolved, the policyholder may approach the Insurance Ombudsman.",
+      "ref": "Clause 9.2"
+     },
+     "ped_definition": {
+      "id": "2.1",
+      "page": 2,
+      "quote": "Pre-Existing Disease means any condition, ailment or injury diagnosed by a physician within 48 months prior to the date of commencement of the first policy.",
+      "ref": "Clause 2.1"
+     },
+     "ped_waiting": {
+      "id": "4.1",
+      "page": 3,
+      "quote": "Pre-existing diseases and their complications are not covered until 36 months of continuous coverage have been completed from the date of commencement.",
+      "ref": "Clause 4.1"
+     },
+     "proportionate": {
+      "id": "5.2",
+      "page": 4,
+      "quote": "If the room rent charged is higher than this limit, all other admissible expenses are reduced in the same proportion (proportionate deduction).",
+      "ref": "Clause 5.2"
+     },
+     "room_rent": {
+      "id": "5.1",
+      "page": 4,
+      "quote": "Room rent is limited to 1% of the Sum Insured per day, that is ₹3,000 per day.",
+      "ref": "Clause 5.1"
+     }
+    },
+    "consistency": [
+     {
+      "detail": "The policy and the bill name the same person: Sunita Devi Sharma.",
+      "label": "Patient name",
+      "status": "ok"
+     },
+     {
+      "detail": "The policy and the letter show the same number: ECP/2024/778120.",
+      "label": "Policy number",
+      "status": "ok"
+     },
+     {
+      "detail": "The letter and the bill both show Rs 1,20,000.",
+      "label": "Amount claimed",
+      "status": "ok"
+     },
+     {
+      "detail": "The 5 bill items add up to the stated total of Rs 1,20,000.",
+      "label": "Bill arithmetic",
+      "status": "ok"
+     },
+     {
+      "detail": "The letter and the bill both show 20 July 2025.",
+      "label": "Admission date",
+      "status": "ok"
+     },
+     {
+      "detail": "The letter and the bill both show 24 July 2025.",
+      "label": "Discharge date",
+      "status": "ok"
+     },
+     {
+      "detail": "Could not compare the insurer's and the hospital's intimation dates.",
+      "label": "Intimation date",
+      "status": "unknown"
+     }
+    ],
+    "disclaimer": "ClaimBack helps you prepare and file a stronger appeal. It is not legal advice. Review everything before sending.",
+    "escalation": [
+     {
+      "detail": "Policy Clause 9.1 says the Grievance Officer replies in writing within 15 days. Send by a method that gives proof of delivery (email plus registered post) and note the date.",
+      "step": "Send the grievance letter to the insurer's Grievance Officer",
+      "when": "Now"
+     },
+     {
+      "detail": "Policy Clause 9.2 allows this. Check the current Ombudsman complaint rules, required forms and time limits on the official Ombudsman website before filing, and keep every reply from the insurer.",
+      "step": "If there is no reply or the reply is unsatisfactory, approach the Insurance Ombudsman",
+      "when": "After the Grievance Officer replies or the time limit passes"
+     },
+     {
+      "detail": "Policy wording, the insurer's letter, final bill, discharge summary, your grievance letter with proof of dispatch, and any reply received.",
+      "step": "Keep a complete document set",
+      "when": "Throughout"
+     }
+    ],
+    "fact_info": [
+     {
+      "editable": true,
+      "key": "inception",
+      "label": "Policy start (first inception)",
+      "page": 1,
+      "snippet": "Date of commencement: 15/01/2024",
+      "source": "policy",
+      "type": "date"
+     },
+     {
+      "editable": true,
+      "key": "ped_waiting_months",
+      "label": "Waiting period for pre-existing disease (months)",
+      "page": 3,
+      "snippet": "Pre-existing diseases and their complications are not covered until 36 months of continuous coverage have been completed from the date of commencement.",
+      "source": "policy",
+      "type": "int"
+     },
+     {
+      "editable": true,
+      "key": "continuous_cover",
+      "label": "Cover renewed every year without a break",
+      "page": 1,
+      "snippet": "Renewals: 2025, without a break",
+      "source": "policy",
+      "type": "bool"
+     },
+     {
+      "editable": true,
+      "key": "admission",
+      "label": "Admission date",
+      "page": 1,
+      "snippet": "Admission: 20/07/2025",
+      "source": "bill",
+      "type": "date"
+     },
+     {
+      "editable": true,
+      "key": "insurer_intimation",
+      "label": "Date the insurer says it was told",
+      "page": null,
+      "snippet": "",
+      "source": null,
+      "type": "date"
+     },
+     {
+      "editable": true,
+      "key": "hospital_intimation",
+      "label": "Date the hospital says it informed the insurer",
+      "page": 1,
+      "snippet": "intimation made by hospital: 21/07/2025",
+      "source": "bill",
+      "type": "date"
+     },
+     {
+      "editable": true,
+      "key": "intimation_window_hours",
+      "label": "Intimation window in the policy (hours)",
+      "page": null,
+      "snippet": "",
+      "source": null,
+      "type": "int"
+     },
+     {
+      "editable": true,
+      "key": "room_limit_per_day",
+      "label": "Room rent limit per day (Rs)",
+      "page": 4,
+      "snippet": "Room rent is limited to 1% of the Sum Insured per day, that is ₹3,000 per day.",
+      "source": "policy",
+      "type": "int"
+     },
+     {
+      "editable": true,
+      "key": "room_rate_per_day",
+      "label": "Room rent charged per day (Rs)",
+      "page": 1,
+      "snippet": "Room rent, 4 nights at ₹5,000",
+      "source": "bill",
+      "type": "int"
+     },
+     {
+      "editable": true,
+      "key": "room_nights",
+      "label": "Nights in the room",
+      "page": 1,
+      "snippet": "Room rent, 4 nights at ₹5,000",
+      "source": "bill",
+      "type": "int"
+     },
+     {
+      "editable": true,
+      "key": "bill_total",
+      "label": "Bill total (Rs)",
+      "page": 1,
+      "snippet": "",
+      "source": "bill",
+      "type": "int"
+     },
+     {
+      "editable": true,
+      "key": "repudiated_in_full",
+      "label": "Insurer rejected the whole claim",
+      "page": 1,
+      "snippet": "",
+      "source": "letter",
+      "type": "bool"
+     },
+     {
+      "editable": false,
+      "key": "discharge",
+      "label": "Discharge date",
+      "page": 1,
+      "snippet": "Discharge: 24/07/2025",
+      "source": "bill",
+      "type": "date"
+     },
+     {
+      "editable": false,
+      "key": "sum_insured",
+      "label": "Sum insured (Rs)",
+      "page": 1,
+      "snippet": "Sum Insured: ₹3,00,000",
+      "source": "policy",
+      "type": "int"
+     },
+     {
+      "editable": false,
+      "key": "letter_claimed",
+      "label": "Amount claimed per the letter (Rs)",
+      "page": 1,
+      "snippet": "claim of ₹1,20,000",
+      "source": "letter",
+      "type": "int"
+     },
+     {
+      "editable": false,
+      "key": "condition_since",
+      "label": "Condition known since",
+      "page": 1,
+      "snippet": "have had diabetes since March 2022",
+      "source": "letter",
+      "type": "date"
+     }
+    ],
+    "facts": {
+     "admission": "2025-07-20",
+     "bill_lines_count": 5,
+     "bill_lines_sum": 120000,
+     "bill_total": 120000,
+     "condition_since": "2022-03-01",
+     "continuous_cover": true,
+     "discharge": "2025-07-24",
+     "grievance_days": 15,
+     "hospital_intimation": "2025-07-21",
+     "hospital_name": "Lotus City Hospital",
+     "inception": "2024-01-15",
+     "insured_name": "Sunita Devi Sharma",
+     "insurer_intimation": null,
+     "insurer_name": "EXAMPLE HEALTH INSURANCE LTD",
+     "intimation_window_hours": null,
+     "letter_admission": "2025-07-20",
+     "letter_claimed": 120000,
+     "letter_date": "2025-09-12",
+     "letter_discharge": "2025-07-24",
+     "letter_name": "Mrs Sunita Devi Sharma",
+     "letter_policy_no": "ECP/2024/778120",
+     "letter_ref": "EHI/CL/2025/55120",
+     "patient_name": "Sunita Devi Sharma",
+     "ped_lookback_months": 48,
+     "ped_waiting_months": 36,
+     "policy_no": "ECP/2024/778120",
+     "repudiated_in_full": true,
+     "room_limit_per_day": 3000,
+     "room_nights": 4,
+     "room_rate_per_day": 5000,
+     "sum_insured": 300000
+    },
+    "grounds": [
+     {
+      "category": "room_rent",
+      "clause_page": 4,
+      "clause_quote": "If the room rent charged is higher than this limit, all other admissible expenses are reduced in the same proportion (proportionate deduction).",
+      "clause_ref": "Clause 5.2",
+      "computation": [
+       "Room rent charged: 4 nights x Rs 5,000 = Rs 20,000.",
+       "Admissible room rent: 4 nights x Rs 3,000 = Rs 12,000.",
+       "Other expenses of Rs 1,00,000 are reduced in the ratio Rs 3,000 to Rs 5,000, giving Rs 60,000.",
+       "Estimated payable: Rs 72,000 out of Rs 1,20,000."
+      ],
+      "evidence_from_documents": "Bill: Rs 5,000 per day for 4 nights, total Rs 1,20,000. Policy: limit Rs 3,000 per day.",
+      "finding": "Room rent of Rs 5,000 per day is above your policy limit of Rs 3,000 per day. Your policy allows only a proportionate deduction on other expenses, not rejection of the whole claim. On this bill that works out to about Rs 72,000 payable out of Rs 1,20,000, an estimate that assumes all other expenses are reduced in proportion.",
+      "letter_point": "Even if the room rent was above the limit, Clause 5.2 of my policy allows only a proportionate deduction, not rejection of the whole claim: \"If the room rent charged is higher than this limit, all other admissible expenses are reduced in the same proportion (proportionate deduction).\" The room rent charged was Rs 5,000 per day against a limit of Rs 3,000 per day. On my bill that is a reduction in proportion, about Rs 72,000 payable out of Rs 1,20,000, and not a full repudiation.",
+      "source": "rules",
+      "strength": "strong",
+      "title": "At most a proportionate deduction applies, not a full rejection",
+      "verified": true
+     }
+    ],
+    "insurer_points": [
+     "On the pre-existing disease reason the insurer appears to be right. Admission on 20 July 2025 was 18 months after cover began, inside the 36-month waiting period that ends on 15 January 2027. If you had earlier continuous cover that was ported to this policy, check whether the earlier start date should count.",
+     "Room rent of Rs 5,000 per day is above the Rs 3,000 limit in your policy, so some reduction on the bill is fair."
+    ],
+    "letter": "To,\nThe Grievance Officer\nEXAMPLE HEALTH INSURANCE LTD\n\nDate: [DATE]\n\nSubject: Grievance against decision on claim Ref EHI/CL/2025/55120 - Policy No. ECP/2024/778120\n\nDear Sir/Madam,\n\nI, Sunita Devi Sharma, am writing under Clause 9.1 of my policy to contest your letter dated 12 September 2025 repudiating my claim of Rs 1,20,000 for hospitalisation from 20 July 2025 to 24 July 2025. I request you to reconsider for the following reasons.\n\n1. At most a proportionate deduction applies, not a full rejection. Even if the room rent was above the limit, Clause 5.2 of my policy allows only a proportionate deduction, not rejection of the whole claim: \"If the room rent charged is higher than this limit, all other admissible expenses are reduced in the same proportion (proportionate deduction).\" The room rent charged was Rs 5,000 per day against a limit of Rs 3,000 per day. On my bill that is a reduction in proportion, about Rs 72,000 payable out of Rs 1,20,000, and not a full repudiation.\n\nI therefore request you to withdraw or recompute the decision to the extent set out above, and to reply in writing within 15 days as provided in Clause 9.1. If the grievance is not resolved, I will approach the Insurance Ombudsman.\n\nYours faithfully,\nSunita Devi Sharma\n[CONTACT DETAILS]\nEnclosures: policy copy, the insurer's letter, hospital bill and discharge summary",
+    "mode": "rules",
+    "notices": [],
+    "overall_assessment": "Your policy contradicts the insurer on: Room rent limit. On Pre-existing disease the insurer appears to be right, so the claim may still fail even if the other points succeed.",
+    "policy_pages": [
+     {
+      "page": 1,
+      "text": "EXAMPLE HEALTH INSURANCE LTD (fictional company, demonstration only)\nSECURE CARE PLAN - POLICY SCHEDULE\nPolicy Number: ECP/2024/778120\nName of Insured: Sunita Devi Sharma\nSum Insured: ₹3,00,000\nDate of commencement: 15/01/2024\nRenewals: 2025, without a break in cover"
+     },
+     {
+      "page": 2,
+      "text": "SECTION 2. DEFINITIONS\n2.1 Pre-Existing Disease means any condition, ailment or injury diagnosed by a physician within 48 months prior to the date of commencement of the first policy."
+     },
+     {
+      "page": 3,
+      "text": "SECTION 4. WAITING PERIODS\n4.1 Pre-existing diseases and their complications are not covered until 36 months of continuous coverage have been completed from the date of commencement."
+     },
+     {
+      "page": 4,
+      "text": "SECTION 5. ROOM RENT\n5.1 Room rent is limited to 1% of the Sum Insured per day, that is ₹3,000 per day.\n5.2 If the room rent charged is higher than this limit, all other admissible expenses are reduced in the same proportion (proportionate deduction)."
+     },
+     {
+      "page": 5,
+      "text": "SECTION 9. GRIEVANCES\n9.1 A policyholder who is dissatisfied with a decision may write to the Grievance Officer, who shall reply in writing within 15 days.\n9.2 If the grievance is not resolved, the policyholder may approach the Insurance Ombudsman."
+     }
+    ],
+    "reasons": [
+     {
+      "category": "pre_existing",
+      "detail": "Admission is 18 months after inception, inside the 36-month waiting period that runs to 15 January 2027.",
+      "label": "Pre-existing disease",
+      "status": "insurer_right",
+      "strength": null
+     },
+     {
+      "category": "room_rent",
+      "detail": "Above the limit, but the policy allows only a proportionate deduction.",
+      "label": "Room rent limit",
+      "status": "rebutted",
+      "strength": "strong"
+     }
+    ],
+    "rejection_reason": "(1) The records show you have had diabetes since March 2022. This is a pre-existing disease and is not payable under the policy. (2) The room rent charged was higher than the limit in your policy."
    }
-  ]
+  }
  }
 }

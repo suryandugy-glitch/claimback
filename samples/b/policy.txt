@@ -1,0 +1,26 @@
+=== PAGE 1 ===
+EXAMPLE HEALTH INSURANCE LTD (fictional company, demonstration only)
+SECURE CARE PLAN - POLICY SCHEDULE
+Policy Number: ECP/2024/778120
+Name of Insured: Sunita Devi Sharma
+Sum Insured: ₹3,00,000
+Date of commencement: 15/01/2024
+Renewals: 2025, without a break in cover
+
+=== PAGE 2 ===
+SECTION 2. DEFINITIONS
+2.1 Pre-Existing Disease means any condition, ailment or injury diagnosed by a physician within 48 months prior to the date of commencement of the first policy.
+
+=== PAGE 3 ===
+SECTION 4. WAITING PERIODS
+4.1 Pre-existing diseases and their complications are not covered until 36 months of continuous coverage have been completed from the date of commencement.
+
+=== PAGE 4 ===
+SECTION 5. ROOM RENT
+5.1 Room rent is limited to 1% of the Sum Insured per day, that is ₹3,000 per day.
+5.2 If the room rent charged is higher than this limit, all other admissible expenses are reduced in the same proportion (proportionate deduction).
+
+=== PAGE 5 ===
+SECTION 9. GRIEVANCES
+9.1 A policyholder who is dissatisfied with a decision may write to the Grievance Officer, who shall reply in writing within 15 days.
+9.2 If the grievance is not resolved, the policyholder may approach the Insurance Ombudsman.

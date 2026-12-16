@@ -1,0 +1,16 @@
+EXAMPLE HEALTH INSURANCE LTD (fictional company, demonstration only)
+Date: 12/09/2025
+Ref: EHI/CL/2025/55120
+
+To: Mrs Sunita Devi Sharma
+Subject: Rejection of claim - Policy Number: ECP/2024/778120
+
+Dear Madam,
+
+We have examined your claim of ₹1,20,000 for hospitalisation at Lotus City Hospital from 20/07/2025 to 24/07/2025. The claim is rejected for the following reasons:
+
+1. The records show you have had diabetes since March 2022. This is a pre-existing disease and is not payable under the policy.
+2. The room rent charged was higher than the limit in your policy.
+
+Regards,
+Claims Team

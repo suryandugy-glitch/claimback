@@ -1,0 +1,16 @@
+LOTUS CITY HOSPITAL (fictional, demonstration only)
+FINAL BILL AND DISCHARGE SUMMARY
+
+Patient: Sunita Devi Sharma
+Admission: 20/07/2025
+Discharge: 24/07/2025
+Diagnosis: Diabetic ketoacidosis with infection, managed in ICU
+Insurer intimation made by hospital: 21/07/2025
+
+ITEMISED BILL
+Room rent, 4 nights at ₹5,000 per day: ₹20,000
+Physician and specialist fees: ₹35,000
+Investigations: ₹18,000
+Pharmacy and consumables: ₹32,000
+Nursing charges: ₹15,000
+TOTAL: ₹1,20,000
